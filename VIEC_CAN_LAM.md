@@ -10,7 +10,7 @@ Claude đã làm phần tính số, dashboard, bản nháp Chặng 1–4 và mod
 |---|---|---|---|---|
 | 0. Nhận lời mời GitHub, clone repo | (chủ repo) | ✔ | ✔ | Tối nay 3/12 |
 | 1. Dùng thử app, chụp ảnh Snoop (Chặng 1) | ✔ | ✔ | ✔ | Tối nay 3/12 |
-| 2. Gắn tay 30 tin, **không dùng AI** (Chặng 3) | ✔ người 1 | ✔ người 2 | ✔ người 3 | Tối nay 3/12 |
+| 2. Gắn tay 30 tin bằng trang trắc nghiệm, **không dùng AI** (Chặng 3) | ✔ người 1 | ✔ người 2 | ✔ người 3 | Tối nay 3/12 |
 | 3. Họp chốt nhãn 30 tin | chủ trì | ✔ | ✔ | Sáng 4/12 |
 | 4. Kiểm 36 tin model đoán là "bấm nút" | | ✔ | | Trưa 4/12 |
 | 5. Đọc kỹ pro user, sửa chân dung | HVFE6ABE, HV949369 | HV2CCF09 | HV2F457E | Trưa 4/12 |
@@ -61,15 +61,16 @@ Mỗi người dùng **tài khoản Preclass của mình, trên máy mình**: ht
 
 **Quy tắc đề bắt buộc:** mỗi người gắn riêng, không nhìn bài người khác, **không dùng AI** (kể cả ChatGPT hay Claude).
 
-1. Đọc kỹ **bộ nhãn A và 11 luật phân xử** trong `docs/3-chat-labeling.md`, mục "Bước 1".
-2. Mở `data/hand_label_sheet.csv` bằng Excel. Mỗi người **lưu một bản riêng** để không nhìn thấy nhãn của nhau:
-   - Tuấn: `nhan_tuan.xlsx`, điền cột `nhan_nguoi_1`.
-   - Huy: `nhan_huy.xlsx`, điền cột `nhan_nguoi_2`.
-   - Nguyên: `nhan_nguyen.xlsx`, điền cột `nhan_nguoi_3`.
-3. Với mỗi tin, đọc cả `loi_ai_dang_duoc_tra_loi` (lời AI đang được trả lời) và `tin_truoc_cua_nguoi_hoc_trong_hoi_thoai` (tin trước của người đó), rồi chọn **đúng 1** nhãn:
-   `coc_loc` · `ngoai_bai` · `bam_nut` · `dap_ngan` · `tu_hoi` · `hoi_sau` · `neu_y_rieng`
-4. Tin nào phân vân thì ghi ngắn lý do vào một cột ghi chú của riêng mình, để mang ra họp.
-5. Gửi file cho Tuấn. **Không gửi lên GitHub**, vì file có chữ của người học.
+1. Tuấn gửi file `gan_nhan_tay.html` cho Huy và Nguyên qua Zalo. File nằm ở `work/analysis/private/`, **không có trên GitHub** vì chứa chữ của người học.
+2. Mở file bằng Chrome hoặc Edge, chọn tên mình (Người 1 · Tuấn, Người 2 · Huy, Người 3 · Nguyên).
+3. Mỗi tin là một câu: đọc lời AI đang được trả lời và tin trước của người học (nếu có), rồi **bấm 1 trong 7 nhãn** hoặc gõ phím 1–7. Trang tự sang tin sau. Phân vân thì gõ ghi chú ngắn. Bộ nhãn và 11 luật nằm ở mục đầu trang, bấm để mở.
+4. Bài làm tự lưu trong trình duyệt, đóng tab rồi mở lại vẫn còn. Không có nhãn của model hay của người khác trong trang.
+5. Gắn đủ 30 tin thì bấm **"Tải file CSV"**, được file `nhan_nguoi_1.csv` (hoặc 2, 3). Gửi file đó cho Tuấn. **Không đưa lên GitHub.**
+6. Tuấn để 3 file vào cùng một thư mục, rồi chạy lệnh dưới đây. Lệnh tự ghép nhãn vào phiếu, đếm số khớp từng cặp và liệt kê các tin lệch để mang ra họp:
+   ```
+   cd work/analysis
+   python merge_hand_labels.py <thư mục chứa 3 file>
+   ```
 
 **Mẹo tránh lỗi hay gặp:**
 - Câu bắt đầu bằng "giải thích giúp mình đoạn này…" hoặc "Vì sao mình chọn sai câu này?" luôn là `bam_nut`.
@@ -81,8 +82,8 @@ Mỗi người dùng **tài khoản Preclass của mình, trên máy mình**: ht
 
 ## Việc 3 · Họp chốt nhãn (cả ba · 30 phút, Tuấn chủ trì)
 
-1. Tuấn dán 3 cột nhãn vào một file chung, gồm `data/hand_label_sheet.csv` và `work/3-labeling/hand-labels.csv`.
-2. **Đếm trước khi bàn.** Mỗi cặp người khớp bao nhiêu trên 30 (Tuấn–Huy, Tuấn–Nguyên, Huy–Nguyên)? Claude tính giúp được.
+1. Ba cột nhãn đã được lệnh gộp ở Việc 2 ghi sẵn vào phiếu.
+2. **Đếm trước khi bàn.** Lệnh gộp đã in số khớp từng cặp (Tuấn–Huy, Tuấn–Nguyên, Huy–Nguyên) và danh sách tin lệch.
 3. Bàn từng tin lệch, chốt một nhãn vào cột `nhan_chot`, ghi **lý do chốt** vào `ghi_chu`. Ví dụ: "theo luật 3, không nối với lượt trước".
 4. Ghi lại **luật nào gây tranh cãi nhiều nhất**. Câu này coach hay hỏi: "Lệch là do người hay do bộ nhãn?"
 5. Xong thì nhắn Claude: **"đã có nhãn chốt, chạy độ khớp"**. Claude sẽ:
@@ -191,7 +192,8 @@ Coach sẽ chỉ vào **một con số bất kỳ** và hỏi "tính từ file n
 2. Đi qua 8 câu "Tự soi trước khi nộp" trong `README.md`.
 3. Tuấn kiểm `git status`, đảm bảo **không** có file chứa chữ người học bị đẩy lên:
    - `work/analysis/private/` đã bị bỏ qua.
-   - Các file `nhan_*.xlsx` không nằm trong repo.
+   - Các file `nhan_nguoi_*.csv` không nằm trong repo.
+   - **Xoá file `VIEC_CAN_LAM.md`** trước lần push cuối.
 4. Tuấn push lên `main`.
 5. **Cả ba** nộp link repo trên LMS.
 

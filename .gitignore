@@ -6,3 +6,4 @@ __pycache__/
 # file mẫu có chữ người học, chỉ dùng trên máy
 work/analysis/private/
 nhan_*.xlsx
+nhan_nguoi_*.csv
