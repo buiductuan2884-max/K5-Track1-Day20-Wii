@@ -2,3 +2,8 @@
 __pycache__/
 .ipynb_checkpoints/
 *.zip
+
+# file mẫu có chữ người học, chỉ dùng trên máy
+work/analysis/private/
+nhan_*.xlsx
+nhan_nguoi_*.csv
