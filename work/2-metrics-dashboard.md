@@ -80,7 +80,7 @@ Bỏ `dev` chỉ bớt 3 người hoạt động nhưng bớt 73 tin (4%). Với
 
 Lấy ngẫu nhiên 10 cặp có `video_opened` (`sample(10, random_state=7)`, `work/analysis/handcheck.py`), đọc từng dòng dấu vết trong `04_video_events.csv` (bản in ở `work/analysis/out/handcheck_traces.txt`), tự kết luận rồi so với luật.
 
-Khớp **10/10**. Trong 10 cặp, luật nói 3 cặp xem hết (phát 100%, có `ended`) và 7 cặp chưa xem hết. Kết luận đọc tay cũng vậy. Hai cặp đáng chú ý dù vẫn khớp:
+Khớp **10/10** (Nguyên đọc tay lại cả 10 cặp, 04/12). Trong 10 cặp, luật nói 3 cặp xem hết (phát 100%, có `ended`) và 7 cặp chưa xem hết. Kết luận đọc tay cũng vậy. Hai cặp đáng chú ý dù vẫn khớp:
 - Cặp 2 (HV19791F × d05-r2-v01) mở video 5 lần trong 13 ngày, có 2 lần chuyển tab sau 4 phút nhưng `cac_doan_da_xem` trống: mở mà không phát gì. Đếm theo lần mở thì người này có 5 lượt xem.
 - Cặp 1 (HVA1DD95) phát 0–16,9 giây rồi rời trang (`unmount`).
 
