@@ -13,9 +13,8 @@ Claude đã làm phần tính số, dashboard, bản nháp Chặng 1–4 và mod
 | 2. Gắn tay 30 tin bằng trang trắc nghiệm, **không dùng AI** (Chặng 3) | ✔ người 1 | ✔ người 2 | ✔ người 3 | Tối nay 3/12 |
 | 3. Họp chốt nhãn 30 tin | chủ trì | ✔ | ✔ | Sáng 4/12 |
 | 4. Kiểm 36 tin model đoán là "bấm nút" | | ✔ | | Trưa 4/12 |
-| 5. Đọc kỹ pro user, sửa chân dung | HVFE6ABE, HV949369 | HV2CCF09 | HV2F457E | Trưa 4/12 |
+| 5. Đọc kỹ pro user, sửa chân dung | ✅ xong (HVFE6ABE, HV949369) | HV2CCF09 | HV2F457E | Trưa 4/12 |
 | 6. Kiểm lại 10 cặp người × video (kiểm tay) | | | ✔ | Trưa 4/12 |
-| 7. Đọc kỹ phần mình sẽ bảo vệ | Chặng 2 | Chặng 3 | Chặng 1 + Chặng 4 | Chiều 4/12 |
 | 8. Soát chéo, push, nộp link | push + nộp | nộp | nộp | Trước 22:00 4/12 |
 
 ---
@@ -151,42 +150,10 @@ Cách đọc:
 
 ---
 
-## Việc 7 · Chuẩn bị bảo vệ 5 phút (cả ba, mỗi người chính một phần nhưng phải hiểu hết)
-
-Coach sẽ chỉ vào **một con số bất kỳ** và hỏi "tính từ file nào, bằng luật nào, nếu tính cách khác thì ra bao nhiêu". **Ai cũng có thể bị hỏi bất kỳ phần nào.**
-
-**Tuấn: Chặng 2 (ngã rẽ và dashboard)**
-- Nói được cả 5 ngã rẽ, mỗi ngã rẽ hai con số (bảng "Năm ngã rẽ").
-- Mẫu số 595 là ai, vì sao lấy từ 07/10.
-- Luật "AI từ chối" sửa hai lần (13,1% → 6,7% → 10,1%): mỗi lần sai ở đâu?
-- Insight 1 yếu đi khi so người cùng mức chăm (56,0% so với 49,4%): vì sao nhóm không dùng nó làm bằng chứng cho sếp?
-- Vì sao số xem hết theo `video_ended` (40,0%) và theo phần đã phát (41,1%) gần nhau mà vẫn phải chọn.
-
-**Huy: Chặng 3 (gắn nhãn)**
-- Bộ nhãn B: 8 nhãn, mỗi nhãn để làm gì, vì sao `khac` lên 11% trên mẫu 300.
-- Ba người khớp nhau bao nhiêu; model khớp bao nhiêu; model cao hay thấp hơn người, điều đó nói gì.
-- Prompt chặn tin cố lái model thế nào (T00444, T00186).
-
-**Nguyên: Chặng 1 và Chặng 4 (core action, phân nhóm, trả lời sếp)**
-- Vì sao "mở video" hay "nhắn AI" chưa phải core action.
-- Vì sao nhịp đo là tuần (trung vị 1 ngày/tuần; 43% lượt xem là xem bù).
-- Ba nhóm chia thế nào; vì sao không dùng số video xem hết để chia.
-- Ba con số trả lời sếp và đề xuất.
-
-**Câu hỏi luyện chéo** (mỗi người hỏi người kia):
-1. "41,1% tính từ file nào, cột nào? Nếu dùng `video_ended` thì sao?"
-2. "Sao bỏ `dev` mà giữ `(không ghi)`?"
-3. "North Star 22 người: tử số, mẫu số là gì? Gian bằng cách nào được?"
-4. "Retention tuần 1 là 34,2%: mốc bắt đầu là gì? Sao không dùng ngày tạo tài khoản?"
-5. "Sao bỏ con số retention 44,0% so với 29,9% khỏi phần trả lời sếp?"
-6. "Tin T00981 sao lại là `neu_y_rieng`?"
-
----
-
 ## Việc 8 · Soát chéo, push, nộp (Tuấn push, cả ba nộp · trước 22:00 4/12)
 
 1. Mỗi người đọc lại **một file người khác phụ trách**, ghi lỗi:
-   - Tuấn đọc `4-segments.md`.
+   - Tuấn: ✅ đã đọc lại 2 chân dung của mình trong `4-segments.md`.
    - Huy đọc `2-metrics-dashboard.md`.
    - Nguyên đọc `3-labeling/`.
 2. Đi qua 8 câu "Tự soi trước khi nộp" trong `README.md`.
