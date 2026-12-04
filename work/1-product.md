@@ -17,7 +17,9 @@
 | Bấm mốc giờ Snoop gợi ý ("Trong bài giảng ở Phần 1 · 03:12") | Không có sự kiện riêng. Nếu mốc giờ làm video nhảy tới đó thì chỉ thấy một `video_seeked` trong `04`, không phân biệt được với tua tay | `tua_tu_giay`, `tua_den_giay` | Không nói được người học có quay lại xem đúng đoạn AI chỉ hay không. Đây là dấu vết cần để biết câu trả lời của AI có dẫn người học về bài không (ảnh `tuan-1.png`). |
 | Hỏi Snoop một câu ngoài phạm vi đoạn đang dừng, rồi gọi `@Naveen` | `05`: tin hỏi Snoop kèm câu từ chối trong `cau_ai_tra_loi`; tin `kieu = mention`, `agent_duoc_goi` = Naveen | `cau_ai_tra_loi`, `kieu`, `agent_tra_loi` | Nói được: AI từ chối, và người học gọi bạn học AI khác. Không nói được: người học có bỏ cuộc sau lần từ chối không. Ảnh `tuan-2.png`: Snoop trả lời "chưa có căn cứ trong bài" cho câu hỏi về sản phẩm AI, trong một khoá học về sản phẩm AI. |
  
-**Câu hỏi Snoop và câu trả lời** (ảnh chụp, Tuấn, 03/12/2026):
+**Dùng thử và nhận xét cá nhân**
+
+**Tuấn (03/12/2026):**
 
 | Ảnh | Đã làm |
 |---|---|
@@ -27,23 +29,22 @@
 | ![](./img/tuan-4.png) | Bôi đen "Khám phá mở rộng" trên slide và bấm hỏi. Tin gửi đi là "@Snoop giải thích giúp mình đoạn này…" |
 | ![](./img/tuan-5.png) | Viết một ý trong Sổ hiểu bài. Snoop chấm "Hiểu tốt", kèm ý đúng và gợi ý thêm |
 
-Câu trả lời đó có giúp bạn hiểu không, vì sao: Câu trả lời có giúp tôi hiểu về khái niệm. Lí do 
-> 1. Snoop dựa vào thông tin trong video để sinh ra câu trả lời nên tạo lòng tin 
-> 2. Snoop trả lời 1 cách ngắn gọn không đưa cả khái niệm vào trả lời tôi 
-> 3. Có dẫn chứng time stamps 
+**Nguyên:** ![](../img/snoop-nguyen.png)
 
-- **Tuấn:** Có, câu trả lời giúp tôi hiểu. Với người mới học thì dễ hiểu. Nhưng với người đã học qua, học rộng hơn, thì kiến thức trong câu trả lời có phần chưa thoả đáng.
+Câu trả lời có giúp tôi hiểu khái niệm. Snoop dựa vào thông tin trong video nên câu trả lời tạo lòng tin; câu trả lời ngắn gọn và có dẫn mốc thời gian. Tuy vậy, với người đã học qua hoặc biết rộng hơn, câu trả lời có thể chưa đủ sâu.
+
+**Tuấn:** Có, câu trả lời giúp tôi hiểu. Với người mới học thì dễ hiểu. Nhưng với người đã học qua, học rộng hơn, thì kiến thức trong câu trả lời có phần chưa thoả đáng.
 
 ## Core Action Card (Bước 2)
 
-**Core job của người học:** trước buổi lớp, nắm được ý chính của bài hôm đó, đủ để vào lớp theo kịp và biết mình còn vướng chỗ nào.
+**Core job của người học:** chuẩn bị hoặc ôn bài của một ngày học để nắm ý chính, theo kịp buổi lớp và nhận ra chỗ mình còn vướng.
 
 | | Core action | Core value event | Vì sao không phải chỉ là thao tác |
 |---|---|---|---|
-| Cả Preclass | Người học · học bài của một ngày học rồi tự kiểm mình hiểu · với video và Snoop/sổ của ngày đó · xong khi xem hết video của bài **và** tự diễn đạt ít nhất một lần (tự hỏi chỗ vướng hoặc viết lại ý chính) | Trong cùng một tuần, người học vừa xem hết ≥1 video vừa có ≥1 lần tự diễn đạt (tin tự viết không bị từ chối, hoặc ý trong sổ được Snoop nhận xét) | "Mở app" hay "mở video" không cho biết người học có đi tới hiểu. Cần cả phần **xem** lẫn phần **tự làm ra** điều gì đó. |
-| Xem video | Người học · xem một video bài giảng · xong khi đã **phát** ≥90% thời lượng, đoạn trùng chỉ tính một lần | Xem hết video của ngày học trước khi sang bài sau | Mở video rồi đóng, hay tua tới cuối, vẫn sinh ra `video_opened` và cả `video_ended`. Phải đo phần đã phát. |
-| Trợ giảng AI | Người học · tự viết câu hỏi về chỗ mình vướng trong bài · gửi Snoop hoặc bạn học AI · xong khi nhận câu trả lời đúng ý và không phải hỏi lại cùng câu | Câu hỏi tự viết được trả lời đúng ý (không bị từ chối "ngoài bài"), người học đi tiếp bài | "AI đã trả lời" là output. Tin bấm nút và tin "hi" cũng làm tăng số tin mà người học không tiến gần tới hiểu. Hỏi nhiều có khi vì AI trả lời chưa trúng. |
-| Sổ hiểu bài | Người học · viết lại một ý chính bằng lời mình · trong sổ của module · xong khi Snoop nhận xét và người học viết lại phần còn thiếu | Một ý được viết, nhận xét, rồi viết lại (nhờ nhận xét ≥2 lần) | Mở tab sổ (`so_hieu_bai_opened`) không phải dùng sổ: 115 người mở nhưng chỉ 27 người viết ít nhất một ý. |
+| Cả Preclass | Người học học bài của một ngày học bằng video và Snoop/Sổ hiểu bài; hoàn thành khi xem hết video của bài **và** tự diễn đạt ít nhất một lần (hỏi chỗ vướng hoặc viết lại ý chính). | Trong cùng một tuần, người học vừa xem hết ≥1 video vừa có ≥1 lần tự diễn đạt; đây là dấu hiệu gần với việc học, chưa chứng minh chắc chắn đã hiểu. | Mở app hay mở video chưa chứng minh người học đi tới hiểu. Cần dấu vết nội dung đã phát và bằng chứng người học tự làm ra điều gì đó. |
+| Xem video | Người học xem một video bài giảng để nắm ý chính; quy tắc thao tác hoàn thành là đã **phát** ≥90% thời lượng, đoạn trùng chỉ tính một lần. | Phần video đã phát cho biết nội dung chạy tới đâu; đây là một phần của core action, không đo được sự chú ý hay hiểu bài. | `video_opened` chỉ ghi nhận mở video. Tua tới cuối vẫn có thể tạo `video_ended`; cần tính phần đã phát thay vì dựa riêng vào sự kiện kết thúc. |
+| Trợ giảng AI | Người học tự viết câu hỏi về chỗ vướng trong bài, gửi Snoop hoặc bạn học AI, dùng câu trả lời để giải thích lại hoặc làm đúng câu hỏi liên quan. | Câu hỏi tự viết được trả lời đúng ý và người học có thể đi tiếp mà không phải hỏi lại cùng câu; log hiện không chứng minh được bước hiểu/đi tiếp này. | AI trả lời là output. Tin bấm nút, tin “hi” hoặc câu trả lời lệch ý có thể làm tăng số tin mà không tạo giá trị học tập. |
+| Sổ hiểu bài | Người học viết lại một ý chính bằng lời mình trong sổ, nhờ Snoop nhận xét rồi sửa hoặc ôn phần còn thiếu. | Có bản viết và nhận xét của Snoop; viết lại sau phản hồi là dấu hiệu gần với học sâu hơn. File chỉ giữ bản cuối nên không so được trước/sau khi sửa. | Mở tab (`so_hieu_bai_opened`) không phải dùng sổ; trong phân tích hiện có, 115 người mở nhưng 27 người viết ít nhất một ý. |
 
 ## Kết luận nhịp (Bước 3)
 

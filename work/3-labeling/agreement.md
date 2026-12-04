@@ -26,7 +26,7 @@ Người với người chỉ khớp 53–67%. Chỗ lệch nhiều nhất: 4 ti
 | hoi_sau | 1 |  |  |  |  | **4** |  |
 | neu_y_rieng |  |  |  |  |  |  | **2** |
 
-## Ba tin model gắn sai
+## Bốn tin model gắn sai
 | Mã tin | Nhãn chốt | Model gắn | Vì sao sai (định nghĩa mơ hồ, thiếu ngữ cảnh, bị câu trong tin lái…) |
 |---|---|---|---|
 | T01544 | tu_hoi | bam_nut | Model cho là "chép câu gợi ý" (luật 10) vì câu hỏi viết gọn, đúng thuật ngữ. Data không có nội dung slide nên model đoán theo văn phong. Không có tin trước, không có tiền tố nút; cả ba người chốt `tu_hoi`. Định nghĩa mơ hồ + thiếu ngữ cảnh. |
