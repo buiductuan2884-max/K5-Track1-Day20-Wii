@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TEN = {"nhan_nguoi_1": "Tuấn", "nhan_nguoi_2": "Huy", "nhan_nguoi_3": "Nguyên"}
 NHOM_CHOT = {"T01075": "bam_nut"}  # phiếu chia 3 hướng, nhóm bàn và chốt chung
+# Nhóm làm rõ nhãn sau khi Huy mở app kiểm slide: tin chép đủ, đúng từng chữ câu gợi ý = bam_nut
+CHOT_LAI = {"T01544": "bam_nut", "T02188": "bam_nut"}
 
 
 def doc_phieu(thu_muc):
@@ -22,6 +24,13 @@ def doc_phieu(thu_muc):
 
 
 def chot(row, phieu):
+    nhan, ghi_chu = chot_hop(row, phieu)
+    if row["ma_tin"] in CHOT_LAI:
+        return CHOT_LAI[row["ma_tin"]], f"{ghi_chu}; nhóm chốt lại {CHOT_LAI[row['ma_tin']]} (chép đủ, đúng từng chữ câu gợi ý trên slide)"
+    return nhan, ghi_chu
+
+
+def chot_hop(row, phieu):
     goc = [row[c] for c in TEN]
     if len(set(goc)) == 1:
         return goc[0], "khớp 3/3 khi gắn nhãn"

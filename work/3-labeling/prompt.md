@@ -63,10 +63,10 @@ ly_do_ngan: tối đa 12 chữ, không chép chữ của người học.
 ```
 
 ## Phiên bản 2 (sau khi sửa)
-**Chạy:** cùng model Claude Sonnet 5.5 (sub-agent), chỉ trên 30 tin của phiếu gắn tay, agent chỉ được đọc prompt và file 30 tin (không thấy nhãn tay, nhãn v1). Mẫu 300 và 174 tin pro user không chạy lại. Sửa theo 4 lỗi ở 15 tin sau, đo trên 15 tin đầu (lý do ở `agreement.md`).
+**Chạy:** cùng model Claude Sonnet 5.5 (sub-agent), chỉ trên 30 tin của phiếu gắn tay, agent chỉ được đọc prompt và file 30 tin (không thấy nhãn tay, nhãn v1). Mẫu 300 và 174 tin pro user không chạy lại. Sửa theo 4 lỗi ở 15 tin sau (theo nhãn chốt lúc đó), đo trên 15 tin đầu (lý do ở `agreement.md`).
 
 Đã sửa gì, vì sao:
-- **Định nghĩa `bam_nut` và luật 10:** chỉ gắn `bam_nut` khi có tiền tố nút hoặc thấy tin chép nguyên văn một câu có trong ngữ cảnh. Không đoán "chép câu gợi ý" theo văn phong. Vì T01544, T02188 bị gắn `bam_nut` chỉ vì câu viết gọn, đúng thuật ngữ, mà model không thấy slide.
+- **Định nghĩa `bam_nut` và luật 10:** chỉ gắn `bam_nut` khi có tiền tố nút hoặc thấy tin chép nguyên văn một câu có trong ngữ cảnh. Không đoán "chép câu gợi ý" theo văn phong. Vì T01544, T02188 bị gắn `bam_nut` chỉ vì câu viết gọn, đúng thuật ngữ, mà model không thấy slide. Sau khi Huy mở app kiểm slide, nhóm chốt lại hai tin này là `bam_nut`, nên thay đổi này sửa sai hướng: v2 gắn sai cả 4 tin chép câu gợi ý trong phiếu 30 (xem `agreement.md`).
 - **Luật 9:** hỏi về chính lớp mà không để học là `ngoai_bai`. Vì T00421 (hỏi sĩ số lớp) bị gắn `tu_hoi` theo câu "kể cả về lớp học".
 - **Luật 12 (mới):** đọc tin trước rồi mới gắn tin ngắn; tin ngắn nói rõ thêm yêu cầu ngay trước là `hoi_sau`. Vì T01301 bị gắn `coc_loc` khi đọc một mình.
 

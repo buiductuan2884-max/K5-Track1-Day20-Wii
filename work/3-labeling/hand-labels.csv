@@ -22,10 +22,10 @@ stt,ma_tin,nhan_nguoi_1,nhan_nguoi_2,nhan_nguoi_3,nhan_chot,ghi_chu
 21,T00350,dap_ngan,hoi_sau,hoi_sau,hoi_sau,chốt sau họp 3/3
 22,T01376,tu_hoi,tu_hoi,tu_hoi,tu_hoi,khớp 3/3 khi gắn nhãn
 23,T00975,hoi_sau,hoi_sau,hoi_sau,hoi_sau,khớp 3/3 khi gắn nhãn
-24,T01544,hoi_sau,tu_hoi,hoi_sau,tu_hoi,chốt sau họp 3/3
+24,T01544,hoi_sau,tu_hoi,hoi_sau,bam_nut,"chốt sau họp 3/3; nhóm chốt lại bam_nut (chép đủ, đúng từng chữ câu gợi ý trên slide)"
 25,T01075,tu_hoi,bam_nut,hoi_sau,bam_nut,"phiếu chia ba (Huy bam_nut, Nguyên hoi_sau, Tuấn tu_hoi), nhóm bàn rồi chốt"
 26,T01068,tu_hoi,bam_nut,tu_hoi,bam_nut,chốt sau họp 3/3
 27,T01080,hoi_sau,hoi_sau,neu_y_rieng,hoi_sau,chốt sau họp 2/3 (Nguyên: neu_y_rieng)
 28,T02079,bam_nut,bam_nut,bam_nut,bam_nut,khớp 3/3 khi gắn nhãn
 29,T00421,ngoai_bai,ngoai_bai,ngoai_bai,ngoai_bai,khớp 3/3 khi gắn nhãn
-30,T02188,tu_hoi,ngoai_bai,tu_hoi,tu_hoi,chốt sau họp 3/3
+30,T02188,tu_hoi,ngoai_bai,tu_hoi,bam_nut,"chốt sau họp 3/3; nhóm chốt lại bam_nut (chép đủ, đúng từng chữ câu gợi ý trên slide)"
