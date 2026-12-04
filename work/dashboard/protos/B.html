@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Preclass · Khám phá (B)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="tokens.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="../dash_data.js"></script>
+<style>
+*{box-sizing:border-box}
+.app{display:flex;min-height:100vh}
+nav{width:200px;background:var(--surface);border-right:1px solid var(--line);padding:18px 12px;flex:none}
+nav h1{font-size:17px;margin:0 6px 2px}nav small{color:var(--muted);display:block;margin:0 6px 16px;font-size:12px}
+nav a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);cursor:pointer;margin-bottom:2px}
+nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{flex:1;padding:16px 22px 28px;min-width:0}
+.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin-bottom:14px}
+.bar label{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.bar .sp{flex:1}.tog{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+.grid{display:grid;gap:12px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:0}
+.card h3{margin:0 0 2px;font-size:14px}.card p.n{margin:0 0 8px;color:var(--muted);font-size:12px}
+.kpi{cursor:pointer}.kpi:hover{border-color:var(--accent)}
+.kpi .l{font-size:12px;color:var(--muted)}.kpi .v{font-size:28px;font-weight:600;margin:2px 0}.kpi .f{font-size:12px;color:var(--muted)}
+.kpi .go{font-size:11px;color:var(--accent);margin-top:4px}
+.ch{position:relative;height:250px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}
+.note{font-size:12px;color:var(--muted);background:var(--accent-soft);border-radius:8px;padding:7px 10px;margin:8px 0 0}
+.heat{display:grid;gap:2px;font-size:11px}.heat div{height:22px;display:flex;align-items:center;justify-content:center;border-radius:3px;cursor:pointer}
+.heat .h{color:var(--muted);cursor:default}
+#side{position:fixed;right:14px;top:70px;width:250px;background:var(--surface);border:1px solid var(--accent);border-radius:var(--radius);padding:12px 14px;box-shadow:0 4px 14px #0002;display:none;font-size:13px;z-index:5}
+#side b{display:block;margin-bottom:6px}#side .x{position:absolute;right:10px;top:6px;cursor:pointer;color:var(--muted)}
+#side div.r{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.hide{display:none}
+@media(max-width:900px){.g3,.g2{grid-template-columns:1fr}nav{width:130px}}
+</style></head><body>
+<div class="app">
+<nav><h1>Preclass</h1><small>Khám phá · 07/10–30/11/2026</small><div id="tabs"></div></nav>
+<main>
+<div class="bar">
+ <label>Nhóm <select id="grp"></select></label>
+ <label>Từ tuần <select id="wf"></select></label>
+ <label>đến <select id="wt"></select></label>
+ <label class="tog"><input type="checkbox" id="cmp"> So sánh nhóm</label>
+ <span class="sp"></span><span id="n" style="font-size:12px;color:var(--muted)"></span>
+</div>
+<div id="view"></div>
+</main></div>
+<div id="side"><span class="x" onclick="this.parentNode.style.display='none'">×</span><div id="sidec"></div></div>
+<script>
+const D=window.DATA,G=D.groups,KEYS=['all','lv34','k4','khac'];
+const TABS=[['tong','Tổng quan'],['video','Video'],['ai','Trợ giảng AI'],['so','Sổ hiểu bài'],['nhom','Phân nhóm']];
+const C={all:'#1d5fd1',lv34:'#1f7a4d',k4:'#b4540a',khac:'#5b6876'};
+Chart.defaults.animation=false;Chart.defaults.font.family='"Segoe UI",system-ui,sans-serif';Chart.defaults.color='#5b6876';
+const $=id=>document.getElementById(id);
+const weeks=G.all.weekly.map(w=>w.w), LAST=weeks[weeks.length-1];
+const wl=w=>w.slice(8)+'/'+w.slice(5,7)+(w===LAST?' (tuần dở)':'');
+const st={tab:(location.hash.slice(1)||'tong'),g:'all',f:'2026-11-02',t:'2026-11-23',cmp:false};
+if(!TABS.some(x=>x[0]===st.tab))st.tab='tong';
+$('grp').innerHTML=KEYS.map(k=>`<option value="${k}">${G[k].label}</option>`).join('');
+for(const id of ['wf','wt'])$(id).innerHTML=weeks.map(w=>`<option value="${w}">${wl(w)}</option>`).join('');
+$('wf').value=st.f;$('wt').value=st.t;
+$('grp').onchange=e=>{st.g=e.target.value;render()};
+$('wf').onchange=e=>{st.f=e.target.value;if(st.f>st.t){st.t=st.f;$('wt').value=st.t}render()};
+$('wt').onchange=e=>{st.t=e.target.value;if(st.f>st.t){st.f=st.t;$('wf').value=st.f}render()};
+$('cmp').onchange=e=>{st.cmp=e.target.checked;render()};
+function go(t){st.tab=t;history.replaceState(null,'','#'+t);render()}
+const gr=()=>G[st.g], rng=k=>G[k||st.g].weekly.filter(w=>w.w>=st.f&&w.w<=st.t);
+const fr=a=>a[0]+'/'+a[1]+' ('+a[2]+'%)';
+let charts=[];
+function mk(id,type,labels,datasets,opt={},click){
+  const c=new Chart($(id),{type,data:{labels,datasets},options:Object.assign({responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:datasets.length>1}},scales:{y:{beginAtZero:true,grid:{color:'#eef0f3'}},x:{grid:{display:false}}},
+    onClick:(e,els)=>{if(els.length&&click)side(click(els[0].datasetIndex,els[0].index))}},opt)});
+  charts.push(c);return c}
+function side(o){$('sidec').innerHTML=`<b>${o.t}</b>`+o.rows.map(r=>`<div class="r"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');$('side').style.display='block'}
+const ds=(label,data,k,extra={})=>Object.assign({label,data,borderColor:C[k||'all'],backgroundColor:C[k||'all'],tension:.25,pointRadius:4,spanGaps:true},extra);
+const card=(t,n,id,h)=>`<div class="card"><h3>${t}</h3><p class="n">${n||''}</p><div class="ch" ${h?`style="height:${h}px"`:''}><canvas id="${id}"></canvas></div></div>`;
+const pctOf=(a,b)=>b?Math.round(a/b*1000)/10:null;
+function weekRows(w){return [['Tuần bắt đầu',wl(w.w)],['Người hoạt động',w.active],['North Star (chủ động)',w.north_star+'/'+w.active+' ('+pctOf(w.north_star,w.active)+'%)'],
+ ['Xem hết video',w.video_full+'% của '+w.video_pairs+' cặp'],['Người dùng AI',w.ai_users],['AI từ chối',w.refusal==null?'n/a':w.refusal+'%'],['Tin tự viết',w.self_msgs]]}
+const wk=(c,i)=>({t:'Tuần '+wl(c.w[i]),rows:weekRows(c.w[i])});
+
+const V={};
+V.tong=()=>{
+  const g=gr(),r=rng();
+  const K=[['North Star · học chủ động/tuần',(()=>{const a=r.reduce((s,w)=>s+w.north_star,0),b=r.reduce((s,w)=>s+w.active,0);return [a+'/'+b,pctOf(a,b)+'%','tổng trong tuần đã chọn']})(),'tong'],
+   ['Activation',[g.activation[0]+'/'+g.activation[1],g.activation[2]+'%','toàn kỳ'],'tong'],
+   ['Retention tuần 1',[g.ret_w1[0]+'/'+g.ret_w1[1],g.ret_w1[2]+'%','toàn kỳ'],'tong'],
+   ['Xem hết video',[g.video_full[0]+'/'+g.video_full[1],g.video_full[2]+'%','toàn kỳ'],'video'],
+   ['Dùng trợ giảng AI',[g.ai_self[0]+'/'+g.ai_self[1],g.ai_self[2]+'%','người gửi ≥1 tin tự viết'],'ai'],
+   ['Canh chừng AI từ chối',[g.ai_refusal[0]+'/'+g.ai_refusal[1],g.ai_refusal[2]+'%','tin bị từ chối / tin tự viết'],'ai']];
+  let h=`<div class="grid g3">`+K.map(k=>`<div class="card kpi" onclick="go('${k[2]}')"><div class="l">${k[0]}</div><div class="v">${k[1][1]}</div><div class="f">${k[1][0]} · ${k[1][2]}</div><div class="go">Xem chi tiết →</div></div>`).join('')+`</div>`;
+  if(st.cmp){
+    const rows=[['North Star (tuần đã chọn)',k=>{const q=rng(k),a=q.reduce((s,w)=>s+w.north_star,0),b=q.reduce((s,w)=>s+w.active,0);return a+'/'+b+' ('+pctOf(a,b)+'%)'}],
+     ['Activation',k=>fr(G[k].activation)],['Retention tuần 1',k=>fr(G[k].ret_w1)],['Xem hết video',k=>fr(G[k].video_full)],['Dùng trợ giảng AI',k=>fr(G[k].ai_self)],['AI từ chối',k=>fr(G[k].ai_refusal)]];
+    h+=`<div class="card" style="margin-top:12px"><h3>So sánh nhóm</h3><table><tr><th></th>${KEYS.map(k=>`<th>${G[k].label} (${G[k].n_active})</th>`).join('')}</tr>`+rows.map(x=>`<tr><td>${x[0]}</td>${KEYS.map(k=>`<td>${x[1](k)}</td>`).join('')}</tr>`).join('')+`</table></div>`;
+  }
+  const sa=r.reduce((s,w)=>s+w.active,0);
+  h+=`<div class="card" style="margin-top:12px"><h3>${st.cmp?'North Star theo tuần (%) · 4 nhóm':'Người hoạt động (cột) và người học chủ động (đường)'}</h3><p class="n">Tuần ${wl(st.f)} → ${wl(st.t)}: tổng lượt hoạt động theo tuần ${sa}. Bấm vào điểm để xem số chính xác. Tuần 30/11 chỉ có 1 ngày.</p><div class="ch" style="height:300px"><canvas id="c1"></canvas></div></div>`;
+  $('view').innerHTML=h;
+  const L=r.map(w=>wl(w.w));
+  if(st.cmp) mk('c1','line',L,KEYS.map(k=>ds(G[k].label,rng(k).map(w=>pctOf(w.north_star,w.active)),k)),{},(d,i)=>({t:G[KEYS[d]].label+' · '+L[i],rows:weekRows(rng(KEYS[d])[i])}));
+  else mk('c1','bar',L,[{label:'Hoạt động',data:r.map(w=>w.active),backgroundColor:'#c9d9f5',order:2},ds('North Star',r.map(w=>w.north_star),'all',{type:'line',order:1})],{},(d,i)=>({t:L[i],rows:weekRows(r[i])}));
+};
+V.video=()=>{
+  const g=gr();
+  $('view').innerHTML=`<div class="grid g2">${card('Điểm rơi người xem (drop-off)','% cặp đã phát tới mốc độ dài video · n = '+g.dropoff_n+' cặp','c1')}${card('Tỉ lệ xem hết video theo tuần','Đường = % cặp xem hết','c2')}${card('Trước / sau 17/11','Xem hết video: num/den ở panel khi bấm','c3')}</div>`;
+  const ks=st.cmp?KEYS:[st.g],r=rng(),L=r.map(w=>wl(w.w)),M=Array.from({length:20},(_,i)=>i*5+'%');
+  mk('c1','line',M,ks.map(k=>ds(G[k].label,G[k].dropoff,k,{pointRadius:2})),{scales:{y:{min:0,max:100}}},(d,i)=>({t:G[ks[d]].label+' · mốc '+M[i],rows:[['% cặp tới mốc',G[ks[d]].dropoff[i]+'%'],['Mẫu',G[ks[d]].dropoff_n+' cặp']]}));
+  mk('c2','line',L,ks.map(k=>ds(G[k].label,rng(k).map(w=>w.video_full),k)),{scales:{y:{min:0,max:100}}},(d,i)=>{const w=rng(ks[d])[i];return {t:G[ks[d]].label+' · '+L[i],rows:[['Xem hết',w.video_full+'%'],['Số cặp',w.video_pairs],['≈ num/den',Math.round(w.video_full*w.video_pairs/100)+'/'+w.video_pairs]]}});
+  mk('c3','bar',['Trước 17/11','Từ 17/11'],ks.map(k=>({label:G[k].label,data:[G[k].video_before[2],G[k].video_after[2]],backgroundColor:C[k]})),{scales:{y:{min:0,max:100}}},(d,i)=>{const a=G[ks[d]][i?'video_after':'video_before'];return {t:G[ks[d]].label+' · '+(i?'từ 17/11':'trước 17/11'),rows:[['Xem hết',a[0]+'/'+a[1]],['Tỉ lệ',a[2]+'%']]}});
+};
+V.ai=()=>{
+  const g=gr(),ld=D.label_dist,A=ld.A,names={coc_loc:'Cọc lốc',ngoai_bai:'Ngoài bài',bam_nut:'Bấm nút',dap_ngan:'Đáp ngắn',tu_hoi:'Tự hỏi',hoi_sau:'Hỏi sâu',neu_y_rieng:'Nêu ý riêng'};
+  const hd=g.heat,days=[...new Set(hd.map(x=>x[0]))].sort((a,b)=>a-b),bins=[...new Set(hd.map(x=>x[1]))].sort((a,b)=>a-b);
+  let hm=`<div class="heat" style="grid-template-columns:70px repeat(${bins.length},1fr)"><div class="h"></div>`+bins.map(b=>`<div class="h">${b}%</div>`).join('');
+  for(const d of days){const row=hd.filter(x=>x[0]===d),tot=row.reduce((s,x)=>s+x[2],0);hm+=`<div class="h">Ngày ${d}</div>`;
+    for(const b of bins){const c=row.find(x=>x[1]===b),n=c?c[2]:0,sh=tot?n/tot:0;hm+=`<div data-d="${d}" data-b="${b}" data-n="${n}" data-t="${tot}" style="background:rgba(29,95,209,${(Math.min(1,sh*2.2)).toFixed(2)});color:${sh>.25?'#fff':'#18212b'}">${n||''}</div>`}}
+  hm+='</div>';
+  $('view').innerHTML=`<div class="grid g2"><div class="card" style="grid-column:1/-1"><h3>Heatmap: ngày học × vị trí trong video khi hỏi AI</h3><p class="n">Cột = vị trí (% độ dài video), ô = số câu hỏi, màu = tỉ lệ trong ngày. n = ${g.heat_n}</p>${hm}<div class="note">${g.heat_second0} trên ${g.heat_n} câu hỏi được gửi ở giây 0 (cột 0%), nên cột 0% cao là do bấm gửi trước khi xem, không phản ánh vị trí khó hiểu.</div></div>
+  ${card('Người dùng AI theo tuần','Số người','c1')}${card('Tỉ lệ AI từ chối theo tuần (%)','Tin bị từ chối "ngoài bài" / tin tự viết','c2')}
+  <div class="card"><h3>Độ trễ trả lời AI</h3><p class="n">${g.label}</p><table><tr><th>p50</th><th>p90</th></tr><tr><td>${g.ai_latency[0]} giây</td><td>${g.ai_latency[1]} giây</td></tr></table><div class="note">Trong nhóm: bấm nút ${g.ai_button[0]}/${g.ai_button[1]} (${g.ai_button[2]}%) · hỏi làm rõ ${g.ai_clarify[0]}/${g.ai_clarify[1]} (${g.ai_clarify[2]}%) · trả lời bạn học AI ${g.ai_reply_users[0]}/${g.ai_reply_users[1]}</div></div>
+  ${card('Phân bố nhãn tin nhắn','Mẫu '+ld.n+' tin, model gắn nhãn (không chia theo nhóm)','c3')}</div>`;
+  document.querySelectorAll('.heat [data-n]').forEach(e=>e.onclick=()=>side({t:'Ngày '+e.dataset.d+' · vị trí '+e.dataset.b+'%',rows:[['Số câu hỏi',e.dataset.n+'/'+e.dataset.t+' trong ngày'],['Tỉ lệ',pctOf(+e.dataset.n,+e.dataset.t)+'%']]}));
+  const ks=st.cmp?KEYS:[st.g],L=rng().map(w=>wl(w.w));
+  mk('c1','line',L,ks.map(k=>ds(G[k].label,rng(k).map(w=>w.ai_users),k)),{},(d,i)=>({t:G[ks[d]].label+' · '+L[i],rows:weekRows(rng(ks[d])[i])}));
+  mk('c2','line',L,ks.map(k=>ds(G[k].label,rng(k).map(w=>w.refusal),k)),{},(d,i)=>({t:G[ks[d]].label+' · '+L[i],rows:weekRows(rng(ks[d])[i])}));
+  const keys=Object.keys(A);
+  mk('c3','bar',keys.map(k=>names[k]||k),[{label:'Số tin',data:keys.map(k=>A[k]),backgroundColor:C.all}],{indexAxis:'y'},(d,i)=>({t:names[keys[i]],rows:[['Số tin',A[keys[i]]+'/'+ld.n],['Tỉ lệ',pctOf(A[keys[i]],ld.n)+'%']]}));
+};
+V.so=()=>{
+  const g=gr();
+  const cards=[['Người viết ≥1 ý sổ',g.nb_writers],['Người mở sổ',g.nb_openers],['Viết lại ý',g.nb_rewrite]];
+  let h=`<div class="grid g3">`+cards.map(c=>`<div class="card"><div class="kpi"><div class="l">${c[0]}</div><div class="v">${c[1][2]}%</div><div class="f">${c[1][0]}/${c[1][1]}</div></div></div>`).join('')+`</div>`;
+  if(st.cmp)h+=`<div class="card" style="margin-top:12px"><table><tr><th></th>${KEYS.map(k=>`<th>${G[k].label}</th>`).join('')}</tr>`+[['Người viết','nb_writers'],['Người mở sổ','nb_openers'],['Viết lại','nb_rewrite']].map(x=>`<tr><td>${x[0]}</td>${KEYS.map(k=>`<td>${fr(G[k][x[1]])}</td>`).join('')}</tr>`).join('')+`</table></div>`;
+  h+=`<div style="margin-top:12px">${card('Sổ hiểu bài theo ngày (từ 17/11)','Mở sổ, viết, viết lại · '+g.label,'c1',300)}</div><div class="note">Mẫu số viết/mở: người hoạt động từ 17/11. Viết lại: trên số người đã viết ý.</div>`;
+  $('view').innerHTML=h;
+  const d=g.nb_daily,L=d.map(x=>x[0].slice(8)+'/'+x[0].slice(5,7));
+  mk('c1','bar',L,[['Mở sổ',1,C.all],['Viết',2,'#1f7a4d'],['Viết lại',3,'#b4540a']].map(s=>({label:s[0],data:d.map(x=>x[s[1]]),backgroundColor:s[2]})),{},(ds_,i)=>({t:'Ngày '+L[i],rows:[['Mở sổ',d[i][1]],['Viết',d[i][2]],['Viết lại',d[i][3]]]}));
+};
+V.nhom=()=>{
+  const g=gr(),S=g.segments;
+  $('view').innerHTML=`<div class="grid g2"><div class="card"><h3>Các nhóm người học · ${g.label}</h3><p class="n">Bấm dòng để xem số chính xác</p><table><tr><th>Nhóm</th><th>Số người</th><th>Xem hết %</th><th>Video TB</th><th>Tin TB</th><th>Hỏi AI %</th><th>Trả lời AI %</th><th>Nút TB</th><th>Viết sổ</th></tr>${S.map((s,i)=>`<tr data-i="${i}" style="cursor:pointer"><td>${s.nhom}</td><td>${s.n} (${s.pct}%)</td><td>${s.xem_het}</td><td>${s.video_tb}</td><td>${s.tin_tb}</td><td>${s.hoi_ai}</td><td>${s.tra_loi_ai}</td><td>${s.nut_tb}</td><td>${s.viet_so}</td></tr>`).join('')}</table><div class="note">Chỉ cột video độc lập với cách chia nhóm: các nhóm được chia theo hành vi, nên các cột khác phần nào là hệ quả của cách chia.</div></div>${card('Xem hết video theo nhóm người học (%)','','c1')}</div>`;
+  document.querySelectorAll('tr[data-i]').forEach(e=>e.onclick=()=>{const s=S[e.dataset.i];side({t:s.nhom,rows:[['Số người',s.n+'/'+g.n_active+' ('+s.pct+'%)'],['Xem hết',s.xem_het+'%'],['Video TB',s.video_tb],['Hỏi AI',s.hoi_ai+'%'],['Viết sổ',s.viet_so]]})});
+  mk('c1','bar',S.map(s=>s.nhom),[{label:'Xem hết %',data:S.map(s=>s.xem_het),backgroundColor:C.all}],{scales:{y:{min:0,max:100}}},(d,i)=>({t:S[i].nhom,rows:[['Xem hết',S[i].xem_het+'%'],['Số người',S[i].n+'/'+g.n_active]]}));
+};
+function render(){
+  charts.forEach(c=>c.destroy());charts=[];$('side').style.display='none';
+  $('tabs').innerHTML=TABS.map(t=>`<a class="${t[0]===st.tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</a>`).join('');
+  $('n').textContent=(st.cmp?'4 nhóm':gr().label+' · '+gr().n_active+' người')+' · 595 người hoạt động';
+  V[st.tab]();
+}
+render();
+</script></body></html>

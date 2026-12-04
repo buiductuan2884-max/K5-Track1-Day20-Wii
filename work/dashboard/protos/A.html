@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Preclass - Prototype A</title>
+<link rel="stylesheet" href="tokens.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="../dash_data.js"></script>
+<style>
+.wrap{max-width:1400px;margin:0 auto;padding:14px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.top h1{font-size:17px;margin:0}.top small{color:var(--muted);font-weight:400;margin-left:8px;font-size:12px}
+.sw button{font:inherit;font-size:13px;padding:4px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;margin-left:-1px}
+.sw button:first-child{border-radius:var(--radius) 0 0 var(--radius)}.sw button:last-child{border-radius:0 var(--radius) var(--radius) 0}
+.sw button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.ans{padding:12px 16px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:14px;align-items:center;margin-bottom:10px;border-left:4px solid var(--accent)}
+.q{font-size:12px;color:var(--muted)}.a{font-size:15px;font-weight:600;margin-top:3px}
+.chip{background:var(--accent-soft);border-radius:var(--radius);padding:8px 12px}
+.chip b{display:block;font-size:22px;color:var(--accent);line-height:1.2}.chip span{font-size:12px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:10px}
+.kpi{padding:10px 12px}
+.kpi .t{font-size:12px;font-weight:600}.kpi .tag{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:0 6px;margin-left:4px;font-weight:400}
+.kpi .big{font-size:26px;font-weight:600;line-height:1.2}.kpi .nd{font-size:12px;color:var(--muted)}
+.kpi .def{font-size:11px;color:var(--muted);min-height:30px;line-height:1.35;margin:2px 0}
+.kpi .ex{font-size:11px;margin-top:2px;min-height:15px}
+.kpi canvas{height:34px!important;width:100%!important}.nospark{height:34px;font-size:11px;color:var(--muted);display:flex;align-items:center}
+.d{white-space:nowrap;font-size:11px;font-weight:600;padding:1px 6px;border-radius:8px;margin-left:6px;vertical-align:middle}
+.d.g{background:#e3f3ea;color:var(--good)}.d.r{background:#fbe6e4;color:var(--bad)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.strip .card{padding:8px 12px}.strip h3{font-size:12px;margin:0 0 4px}.strip .cv{height:150px;position:relative}.fn{font-size:11px;color:var(--muted);margin-top:3px}
+.sec{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 5px;text-transform:uppercase;letter-spacing:.03em}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600;font-size:11.5px}tr:last-child td{border:0}
+.segc{padding:6px 6px}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Preclass <small>Dữ liệu 07/10-30/11/2026 · <span id="nact"></span> người hoạt động</small></h1>
+<div class="sw" id="sw"></div></div>
+<div class="card ans"><div><div class="q">Câu hỏi của sếp: Sản phẩm có đang giúp người học hiểu bài trước buổi lớp không, và tính năng AI có đáng đầu tư tiếp không?</div>
+<div class="a">Chưa đủ chứng cứ về hiểu bài; AI đáng đầu tư có chọn lọc (bạn học AI hỏi ngược)</div></div>
+<div class="chip"><b>42,5% vs 21,5%</b><span>tin trả lời bạn học AI sâu gấp đôi tin tự hỏi (mẫu 300 tin)</span></div>
+<div class="chip"><b id="c2"></b><span id="c2s">người từng trả lời bạn học AI</span></div>
+<div class="chip"><b id="c3"></b><span id="c3s"></span></div></div>
+<div class="kpis" id="kpis"></div>
+<div class="sec">Theo tính năng</div>
+<div class="strip">
+<div class="card"><h3>Xem video: % cặp đã phát tới từng mốc độ dài</h3><div class="cv"><canvas id="ch1"></canvas></div><div class="fn" id="f1"></div></div>
+<div class="card"><h3>Câu hỏi AI theo vị trí trong video (số tin)</h3><div class="cv"><canvas id="ch2"></canvas></div><div class="fn" id="f2"></div></div>
+<div class="card"><h3>Sổ ghi chú theo ngày: mở sổ vs viết ý</h3><div class="cv"><canvas id="ch3"></canvas></div><div class="fn">Từ 17/11 (ngày ra sổ)</div></div></div>
+<div class="sec">Theo nhóm hành vi</div>
+<div class="card segc"><table id="seg"></table></div>
+</div>
+<script>
+Chart.defaults.animation=false;Chart.defaults.font.size=10;Chart.defaults.font.family='Segoe UI';
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const D=window.DATA,f=(x,d=1)=>x==null?'-':x.toFixed(d).replace('.',','),P=a=>f(a[2])+'%',R=a=>a[0]+'/'+a[1];
+const KEYS=[['all','Tất cả'],['lv34','Level 3-4'],['k4','K4'],['khac','Khác']];
+let cur='all',charts=[];
+const sw=document.getElementById('sw');
+KEYS.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.k=k;b.onclick=()=>{cur=k;render()};sw.appendChild(b)});
+const wk=g=>g.weekly.filter(w=>w.active>=20&&w.w!=='2026-11-30');
+const ser=(g,fn)=>wk(g).map(fn);
+function delta(arr,bad){ // arr: pct series, last = latest full week
+  const n=arr.length;if(n<2||arr[n-1]==null||arr[n-2]==null)return '';
+  const d=arr[n-1]-arr[n-2],up=d>=0,good=bad?!up:up;
+  if(Math.abs(d)<.05)return '<span class="d" style="background:var(--bg);color:var(--muted)" title="so với tuần trước">= 0,0 đ.%</span>';
+  return `<span class="d ${good?'g':'r'}" title="so với tuần trước (điểm %)">${up?'▲':'▼'} ${f(Math.abs(d))} đ.%</span>`;}
+function mk(id,cfg){charts.push(new Chart(document.getElementById(id),cfg))}
+function render(){
+  charts.forEach(c=>c.destroy());charts=[];
+  const g=D.groups[cur],W=wk(g),L=g.weekly.find(w=>w.w==='2026-11-23')||{north_star:0,active:0,w:'2026-11-23'};
+  document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.k===cur));
+  nact.textContent=g.n_active;
+  c2.textContent=P(g.ai_reply_users);c2s.textContent=`người từng trả lời bạn học AI (${R(g.ai_reply_users)})`;
+  c3.textContent=`${L.north_star}/${L.active}`;c3s.textContent=`người học chủ động, tuần 23/11`+(L.active?` (${f(L.north_star/L.active*100)}%)`:'')+(L.active<20?' - mẫu nhỏ':'');
+  const ns=ser(g,w=>w.north_star/w.active*100),vf=ser(g,w=>w.video_full),ai=ser(g,w=>w.ai_users/w.active*100),rf=ser(g,w=>w.refusal);
+  const K=[
+   {t:'North Star',tag:'outcome',big:L.active?f(L.north_star/L.active*100)+'%':'-',nd:`${L.north_star}/${L.active}`,def:'Người học chủ động / người hoạt động trong tuần',s:ns,bad:0,ex:L.active<20?'Tuần 23/11 mẫu nhỏ, bỏ khỏi xu hướng':''},
+   {t:'Activation 7 ngày',tag:'output',big:P(g.activation),nd:R(g.activation),def:'Xem hết ≥1 video trong 7 ngày kể từ ngày học đầu tiên',s:null,ex:'Không có chuỗi theo tuần'},
+   {t:'Retention tuần 1',tag:'outcome',big:P(g.ret_w1),nd:R(g.ret_w1),def:'Có ngày học ở tuần ngay sau tuần đầu',s:null,ex:`Tuần 2: ${P(g.ret_w2)} (${R(g.ret_w2)})`},
+   {t:'Xem hết video',tag:'output',big:P(g.video_full),nd:R(g.video_full),def:'Cặp người-video được xem đến hết',s:vf,bad:0,ex:`Trước 17/11: ${P(g.video_before)} · từ 17/11: ${P(g.video_after)}`},
+   {t:'Dùng trợ giảng AI',tag:'output',big:P(g.ai_self),nd:R(g.ai_self),def:'Người gửi ít nhất 1 tin tự viết cho AI',s:ai,bad:0,ex:`Tin bấm nút: ${P(g.ai_button)} (${R(g.ai_button)})`},
+   {t:'Canh chừng: AI từ chối',tag:'guardrail',big:P(g.ai_refusal),nd:R(g.ai_refusal),def:'Tin tự viết bị AI từ chối vì "ngoài bài"',s:rf,bad:1,ex:`Độ trễ p50 ${f(g.ai_latency[0])}s · p90 ${f(g.ai_latency[1])}s`}];
+  kpis.innerHTML=K.map((k,i)=>`<div class="card kpi"><div class="t">${k.t}<span class="tag">${k.tag}</span></div>
+   <div class="big">${k.big}${k.s&&k.s.length&&W[W.length-1].w==='2026-11-23'?delta(k.s,k.bad):''}</div><div class="nd">${k.nd}</div><div class="def">${k.def}</div>
+   ${k.s&&k.s.length?`<canvas id="sp${i}"></canvas>`:`<div class="nospark">${k.s?'Ít dữ liệu theo tuần (active < 20)':k.ex}</div>`}<div class="ex">${k.s?k.ex:''}</div></div>`).join('');
+  K.forEach((k,i)=>{if(!k.s||!k.s.length)return;mk('sp'+i,{type:'line',data:{labels:k.s.map((_,j)=>j),datasets:[{data:k.s,borderColor:css('--accent'),borderWidth:1.5,pointRadius:0,tension:.3,spanGaps:true}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false,beginAtZero:true}}}})});
+  const acc=css('--accent'),mu=css('--muted'),ln=css('--line');
+  const sc=(o={})=>({x:{grid:{display:false},ticks:{color:mu,maxTicksLimit:7}},y:{beginAtZero:true,grid:{color:ln},ticks:{color:mu,maxTicksLimit:4},...o}});
+  mk('ch1',{type:'line',data:{labels:g.dropoff.map((_,i)=>i*5+'%'),datasets:[{data:g.dropoff,borderColor:acc,borderWidth:2,pointRadius:0,tension:.2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:sc({min:0,max:100})}});
+  f1.textContent=`Mẫu ${g.dropoff_n} cặp; còn ${f(g.dropoff[19])}% ở mốc 95%`;
+  const bins=Array(10).fill(0);g.heat.forEach(h=>bins[h[1]/10]+=h[2]);
+  mk('ch2',{type:'bar',data:{labels:bins.map((_,i)=>i*10+'%'),datasets:[{data:bins,backgroundColor:bins.map((_,i)=>i==0||i==9?acc:ln)}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:sc()}});
+  f2.textContent=`${g.heat_second0}/${g.heat_n} tin hỏi ở giây 0 (gửi trước khi bấm phát video)`;
+  const nd=g.nb_daily;
+  mk('ch3',{type:'bar',data:{labels:nd.map(r=>r[0].slice(8)+'/'+r[0].slice(5,7)),datasets:[{label:'Mở sổ',data:nd.map(r=>r[1]),backgroundColor:ln},{label:'Viết ý',data:nd.map(r=>r[2]),backgroundColor:acc}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',align:'end',labels:{boxWidth:8,boxHeight:8}}},scales:sc()}});
+  seg.innerHTML=`<tr><th>Nhóm</th><th>Số người (n)</th><th>% người hoạt động</th><th>Tỷ lệ xem hết</th><th>% hỏi AI</th><th>% trả lời bạn học AI</th><th>% viết sổ</th></tr>`+
+   g.segments.map(s=>{const n=s.n,c=p=>`${f(p)}% <span style="color:var(--muted)">(${Math.round(p*n/100)}/${n})</span>`;
+   return `<tr><td><b>${s.nhom}</b></td><td>${n}</td><td>${f(s.pct)}%</td><td>${f(s.xem_het)}%</td><td>${c(s.hoi_ai)}</td><td>${c(s.tra_loi_ai)}</td><td>${c(s.viet_so)}</td></tr>`}).join('');
+}
+render();
+</script></body></html>

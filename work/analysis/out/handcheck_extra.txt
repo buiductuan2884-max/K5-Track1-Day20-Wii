@@ -1,0 +1,49 @@
+
+### [ended nhưng phát <90%] HVD29C27 × d27-r1-v05 · dài 462.4s · hợp 40% · cộng thẳng 40% · ended=1
+       thoi_diem_vn                su_kien mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-10-15 07:54:05           video_opened      279.7                                                   
+2026-10-15 07:54:07 video_segments_flushed                279.7-462.4     ended                         
+2026-10-15 07:54:07            video_ended                                                              
+
+### [ended nhưng phát <90%] HVB1439D × d08-r1-v02 · dài 182.4s · hợp 6% · cộng thẳng 6% · ended=1
+       thoi_diem_vn                su_kien mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-16 09:07:08           video_opened        0.0                                                   
+2026-11-16 09:07:12           video_seeked                                              0.0         56.1
+2026-11-16 09:07:15           video_seeked                                             56.1        102.7
+2026-11-16 09:07:16           video_seeked                                            102.7        114.2
+2026-11-16 09:07:18           video_seeked                                            114.2        171.5
+2026-11-16 09:07:18 video_segments_flushed                171.5-182.4     ended                         
+2026-11-16 09:07:18            video_ended                                                              
+
+### [ended nhưng phát <90%] HV17810A × d09-r2-v02 · dài 217.7s · hợp 43% · cộng thẳng 43% · ended=1
+       thoi_diem_vn                su_kien mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-17 01:41:07           video_opened        0.0                                                   
+2026-11-17 01:41:11           video_seeked                                              0.0         20.8
+2026-11-17 01:41:18           video_seeked                                             20.8         42.9
+2026-11-17 01:41:26           video_seeked                                             42.9        123.7
+2026-11-17 01:42:18 video_segments_flushed                123.7-160.3     pause                         
+2026-11-17 01:43:41 video_segments_flushed                160.3-217.7     ended                         
+2026-11-17 01:43:41            video_ended                                                              
+2026-11-17 01:43:41           video_opened      208.6                                                   
+2026-11-17 01:43:42 video_segments_flushed                               hidden                         
+2026-11-17 08:55:33           video_opened        0.0                                                   
+2026-11-17 08:55:38 video_segments_flushed                               hidden                         
+2026-11-17 09:02:20 video_segments_flushed                               hidden                         
+2026-11-18 02:18:24           video_opened        0.0                                                   
+
+### [cộng thẳng >100%] HV0C9965 × d02-r2-v02 · dài 192.4s · hợp 100% · cộng thẳng 216% · ended=1
+       thoi_diem_vn                su_kien mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-23 19:31:41           video_opened        0.0                                                   
+2026-11-23 19:34:15           video_seeked                                             22.4         11.0
+2026-11-23 19:34:17 video_segments_flushed                     0-22.4     pause                         
+2026-11-23 19:34:29 video_segments_flushed                                pause                         
+2026-11-23 19:34:30 video_segments_flushed                               hidden                         
+2026-11-23 19:34:38 video_segments_flushed                               hidden                         
+2026-11-23 19:34:45           video_seeked                                             11.0          5.7
+2026-11-23 19:34:47 video_segments_flushed                               hidden                         
+2026-11-23 19:34:54 video_segments_flushed                               hidden                         
+2026-11-23 19:35:01 video_segments_flushed                               hidden                         
+2026-11-23 19:35:02 video_segments_flushed                               hidden                         
+2026-11-23 19:35:18           video_seeked                                             11.0          5.7
+2026-11-23 19:35:18 video_segments_flushed                     5.7-11     pause                         
+2026-11-23 19:35:27 video_segments_flushed                     5.7-11     pause                         

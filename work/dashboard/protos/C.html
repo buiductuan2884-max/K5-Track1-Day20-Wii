@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Preclass · Bảo vệ số</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+.wrap{max-width:1360px;margin:0 auto;padding:20px 24px 40px}
+h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--muted);font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 12px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--accent);color:#fff}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.forks{margin-bottom:16px}
+.frow{display:grid;grid-template-columns:260px 1fr 260px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.frow:first-of-type{border-top:0}
+.frow .t b{font-size:13px}.frow .t div{font-size:12px;color:var(--muted)}
+.frow .num{font-size:13px;font-weight:600}
+.frow.alt .num{color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.kpi{position:relative;display:flex;flex-direction:column;gap:2px;border:2px solid var(--line)}
+.kpi.hl{border-color:var(--warn);background:#fffaf4}
+.kpi .tag{position:absolute;top:12px;right:14px;font-size:11px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--muted)}
+.kpi .tag.outcome{color:var(--accent);border-color:var(--accent)}
+.kpi .tag.canh{color:var(--bad);border-color:var(--bad)}
+.kpi .name{font-size:13px;color:var(--muted);padding-right:80px}
+.kpi .big{font-size:30px;font-weight:700;line-height:1.15;word-break:break-word}
+.kpi.hl .big{font-size:21px;color:var(--warn)}
+.kpi .frac{font-size:13px;color:var(--muted)}
+.kpi .alt{font-size:12px;color:var(--warn);font-weight:600;min-height:18px}
+.kpi button,.link{margin-top:6px;align-self:flex-start;border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.charts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.charts .card{position:relative}.charts .card.hl{border:2px solid var(--warn)}
+.ch{height:200px;position:relative}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+.legend{font-size:12px;color:var(--muted);margin-top:14px;display:flex;gap:16px;flex-wrap:wrap}
+.legend .tag{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.legend .outcome{color:var(--accent);border-color:var(--accent)}.legend .canh{color:var(--bad);border-color:var(--bad)}
+#panel{position:fixed;top:0;right:0;width:460px;max-width:100%;height:100vh;background:var(--surface);border-left:1px solid var(--line);box-shadow:-4px 0 16px rgba(0,0,0,.08);padding:18px 20px;overflow:auto;display:none;z-index:5}
+#panel.open{display:block}
+#panel h3{margin:0 0 2px;font-size:18px}
+#panel .x{position:absolute;top:12px;right:14px;border:1px solid var(--line);background:none;border-radius:8px;padding:3px 10px;cursor:pointer;font:inherit}
+#panel dt{font-size:12px;font-weight:700;color:var(--accent);margin-top:12px;text-transform:uppercase;letter-spacing:.03em}
+#panel dd{margin:2px 0 0;font-size:13.5px}#panel ul{margin:2px 0 0;padding-left:18px}
+.opt{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:13px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:12.5px}
+</style></head><body>
+<div class="wrap">
+<div class="top"><div><h1>Preclass · Bảo vệ số</h1>
+<div class="sub">Dữ liệu 07/10–30/11/2026 · <span id="nact"></span> người hoạt động (đã bỏ nhóm dev, labcoach-k3)</div></div>
+<div class="seg" id="gsw"></div></div>
+
+<section class="card forks"><h2>Bảng ngã rẽ</h2>
+<div class="sub" style="margin-bottom:6px">Chọn phương án bỏ để xem số đổi ra bao nhiêu; thẻ bị ảnh hưởng được viền cam.</div>
+<div id="forks"></div></section>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="charts">
+<section class="card"><h2>Video: còn bao nhiêu % người xem tới mốc</h2><div class="sub">Drop-off theo 20 mốc, n = <span id="dn"></span></div><div class="ch"><canvas id="c1"></canvas></div></section>
+<section class="card"><h2>Câu hỏi AI theo vị trí trong video</h2><div class="sub">Gộp 10 khoảng 0–100%</div><div class="ch"><canvas id="c2"></canvas></div></section>
+<section class="card" id="nbcard"><h2>Sổ hiểu bài theo ngày</h2><div class="sub">Người viết ≥1 ý: <b id="nbbig"></b> <span id="nbalt" style="color:var(--warn);font-weight:600"></span></div><div class="ch"><canvas id="c3"></canvas></div></section>
+</div>
+
+<section class="card"><h2>Các nhóm người học</h2><table id="seg"></table></section>
+<div class="legend"><span><span class="tag outcome">outcome</span> kết quả học</span><span><span class="tag">output</span> mức dùng tính năng</span><span><span class="tag canh">canh chừng</span> số cần theo dõi chất lượng</span></div>
+</div>
+<aside id="panel"></aside>
+
+<script src="../dash_data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const D=window.DATA, F=D.forks;
+Chart.defaults.animation=false;Chart.defaults.font.family='"Segoe UI",system-ui,sans-serif';
+let grp='all', sel={N1:0,N2:0,N3:0,N4:0,N5:0}, charts=[];
+const fm=v=>String(v).replace('.',',');
+const rate=a=>`${a[0]}/${a[1]} = ${fm(a[2])}%`;
+const NS_W='2026-11-23';
+function cards(g){
+ const w=g.weekly.find(x=>x.w===NS_W)||{north_star:0,active:0};
+ const nsPct=w.active?Math.round(w.north_star/w.active*1000)/10:0;
+ return [
+ {id:'ns',name:'North Star tuần 23/11',tag:'outcome',fork:null,num:[w.north_star,w.active,nsPct],sub:'người đạt North Star / người hoạt động trong tuần',
+  def:'Người học thật sự học trong tuần: xem hết video và tương tác với nội dung hoặc trợ giảng.',
+  tu:`${w.north_star} người đạt cả hai điều kiện trong tuần 23/11`,mau:`${w.active} người hoạt động trong tuần 23/11`,
+  src:'04 cac_doan_da_xem + 03 do_dai_giay (xem hết) · 05 cau_hoc_vien_viet / cau_ai_tra_loi · 08 so_hieu_bai_reviewed',
+  luat:['Trong tuần xem hết ≥1 video (≥90%, tính lúc lần đầu vượt 90%)','VÀ ≥1 tin tự viết không bị từ chối, hoặc ≥1 ý sổ được nhận xét'],script:'metrics.py',forks:['N3']},
+ {id:'act',name:'Activation 7 ngày',tag:'output',fork:null,num:g.activation,sub:'xem hết ≥1 video trong 7 ngày đầu',
+  def:'Người mới bắt đầu có xem hết ít nhất một video trong 7 ngày kể từ ngày học đầu tiên.',
+  tu:`${g.activation[0]} người xem hết ≥1 video trong 7 ngày`,mau:`${g.activation[1]} người bắt đầu ≤ 23/11`,
+  src:'04 cac_doan_da_xem + 03 do_dai_giay (ngày học đầu tiên và xem hết)',
+  luat:['Mốc = ngày học đầu tiên kể từ 07/10','Xem hết ≥1 video trong 7 ngày kể từ mốc','Chỉ tính người bắt đầu ≤ 23/11 (đủ 7 ngày quan sát)'],script:'metrics.py',forks:['N2','N3']},
+ {id:'ret',name:'Retention tuần 1',tag:'outcome',fork:'N5',num:g.ret_w1,sub:'quay lại ở tuần kế tiếp',
+  def:'Trong những người có tuần đầu rõ ràng, bao nhiêu người quay lại học ở tuần 1.',
+  tu:`${g.ret_w1[0]} người quay lại ở kỳ tuần 1`,mau:`${g.ret_w1[1]} người có tuần đầu ≤ 16/11`,
+  src:'04 cac_doan_da_xem · 05 cau_hoc_vien_viet · 08 so_hieu_bai_reviewed (ngày học)',
+  luat:['Ai: 595 người hoạt động','Mốc tuần đầu: tuần có ngày học đầu tiên','Quay lại = có ngày học (phát video có đoạn, tin tự viết, sổ được nhận xét)','Nhịp tuần; kỳ tuần 1 = tuần kế sau mốc','Mẫu số: người có tuần đầu ≤ 16/11; bỏ tuần dở 30/11'],script:'metrics.py',forks:['N5']},
+ {id:'video',name:'Xem hết video',tag:'output',fork:'N3',num:g.video_full,sub:'lượt xem hết / tổng lượt (người×video)',
+  def:'Một lượt là một cặp người×video; xem hết khi phát ≥90% độ dài.',
+  tu:`${g.video_full[0]} lượt xem hết`,mau:`${g.video_full[1]} lượt người×video`,
+  src:'04 cac_doan_da_xem (đoạn đã phát) + 03 do_dai_giay (độ dài video)',
+  luat:['Lượt = cặp người×video','Phát ≥90%, đoạn trùng chỉ tính 1 lần','Không dùng video_ended vì tua tới cuối vẫn sinh ended (ví dụ HVB1439D tua 4 lần trong 10 giây)'],script:'metrics.py',forks:['N3']},
+ {id:'ai',name:'Dùng trợ giảng AI',tag:'output',fork:null,num:g.ai_self,sub:'người gửi ≥1 tin tự viết / người hoạt động',
+  def:'Người chủ động hỏi trợ giảng bằng câu tự viết, không phải bấm nút gợi ý.',
+  tu:`${g.ai_self[0]} người gửi ≥1 tin tự viết`,mau:`${g.ai_self[1]} người hoạt động`,
+  src:'05 cau_hoc_vien_viet',
+  luat:['Tin tự viết = bỏ câu bắt đầu "giải thích giúp mình đoạn này…"','và bỏ "Vì sao mình chọn sai câu này?" (do nút sinh ra)'],script:'metrics.py',forks:['N1','N2']},
+ {id:'ref',name:'Canh chừng AI từ chối',tag:'canh',fork:null,num:g.ai_refusal,sub:`tin bị từ chối / tin tự viết · hỏi lại vì tin mơ hồ: ${g.ai_clarify[0]}/${g.ai_clarify[1]} = ${fm(g.ai_clarify[2])}%`,
+  def:'Tỷ lệ tin tự viết mà trợ giảng từ chối vì "ngoài bài". Số cao nghĩa là AI chặn nhầm.',
+  tu:`${g.ai_refusal[0]} tin bị từ chối`,mau:`${g.ai_refusal[1]} tin tự viết`,
+  src:'05 cau_ai_tra_loi (nội dung câu trả lời của AI)',
+  luat:['Luật chữ trên cau_ai_tra_loi (hàm refusal trong common.py)','Không tính câu "Phần này ngoài bài giảng, mình bổ sung"','Tách câu hỏi lại vì tin mơ hồ (ai_clarify) ra khỏi từ chối','Luật đã sửa 2 lần: 13,1% → 6,7% → 10,1%'],script:'common.py (hàm refusal), metrics.py',forks:[]}
+ ];
+}
+function altStr(id,fid){const f=F.find(x=>x.id===fid),i=sel[fid];if(!i)return null;return f.bo[i-1].so}
+function render(){
+ const g=D.groups[grp];
+ document.getElementById('nact').textContent=g.n_active;
+ document.getElementById('gsw').innerHTML=Object.keys(D.groups).map(k=>`<button class="${k===grp?'on':''}" data-g="${k}">${D.groups[k].label}</button>`).join('');
+ // forks
+ document.getElementById('forks').innerHTML=F.map(f=>{const opts=[f.chon,...f.bo],alt=sel[f.id]>0;
+  return `<div class="frow ${alt?'alt':''}"><div class="t"><b>${f.id} · ${f.ten}</b><div>ảnh hưởng: ${f.anh_huong}</div></div>
+  <div class="seg">${opts.map((o,i)=>`<button class="${sel[f.id]===i?'on':''}" data-f="${f.id}" data-i="${i}">${i?o.ten:'Phương án chọn'}</button>`).join('')}</div>
+  <div class="num">${opts[sel[f.id]].ten}<br>${opts[sel[f.id]].so}${alt?'<br><span class="sub" style="color:var(--warn)">đang xem phương án bỏ</span>':''}</div></div>`}).join('');
+ // people count change for N1/N2
+ const ppl=(k)=>{const n1=sel.N1?+F[0].bo[sel.N1-1].so.match(/(\d+) người/)[1]:null,n2=sel.N2?+F[1].bo[0].so.match(/\d+/)[0]:null;return [n1,n2]};
+ const [p1,p2]=ppl();
+ document.getElementById('kpis').innerHTML=cards(g).map(c=>{
+  let hl=false,big=rate(c.num),alt='',sub=c.sub,num=c.num;
+  if(c.fork&&sel[c.fork]){hl=true;const s=altStr(c.fork,c.fork);const m=s.match(/(\d+\/\d+ = [\d.]+%)|^[\d.]+%$/);big=fm(m?m[0]:s);alt='đang xem phương án bỏ: '+F.find(x=>x.id===c.fork).bo[sel[c.fork]-1].ten}
+  if(['act','ai','ref','ns'].includes(c.id)&&(p1!==null&&c.id!=='act'||p2!==null)){
+    const bits=[];if(p1!==null&&['ai','ref','ns'].includes(c.id)){hl=true;bits.push(`N1: ${F[0].bo[sel.N1-1].so}`)}
+    if(p2!==null){hl=true;bits.push(`N2: ${F[1].bo[0].so}`)}
+    sub+=' · '+bits.join(' · ');alt=alt||'đang xem phương án bỏ (đổi số người, chưa tính lại tỷ lệ)';}
+  return `<div class="card kpi ${hl?'hl':''}"><span class="tag ${c.tag}">${c.tag==='canh'?'canh chừng':c.tag}</span><div class="name">${c.name}</div>
+  <div class="big">${big}</div><div class="frac">${sub}</div><div class="alt">${alt}</div>
+  <button data-open="${c.id}">Số này từ đâu?</button></div>`}).join('');
+ // N4 on notebook card
+ const nb=document.getElementById('nbcard');nb.classList.toggle('hl',sel.N4>0);
+ document.getElementById('nbbig').textContent=sel.N4?fm(F[3].bo[sel.N4-1].so.match(/\d+\/\d+ = [\d.]+%/)[0]):rate(g.nb_writers);
+ document.getElementById('nbalt').textContent=sel.N4?'· đang xem phương án bỏ: '+F[3].bo[sel.N4-1].ten:'';
+ // segments
+ document.getElementById('seg').innerHTML='<tr><th>Nhóm</th><th>Người</th><th>%</th><th>Xem hết video (%)</th><th>Video TB</th><th>Tin tự viết TB</th><th>Hỏi AI (%)</th><th>Trả lời AI (%)</th><th>Bấm nút TB</th><th>Viết sổ (%)</th></tr>'+
+  g.segments.map(s=>`<tr><td>${s.nhom}</td><td>${s.n}</td><td>${fm(s.pct)}</td><td>${fm(s.xem_het)}</td><td>${fm(s.video_tb)}</td><td>${fm(s.tin_tb)}</td><td>${fm(s.hoi_ai)}</td><td>${fm(s.tra_loi_ai)}</td><td>${fm(s.nut_tb)}</td><td>${fm(s.viet_so)}</td></tr>`).join('');
+ // charts
+ charts.forEach(c=>c.destroy());charts=[];
+ const acc=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),mut='#9aa5b1';
+ const opt={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#eef0f3'}},x:{grid:{display:false},ticks:{maxTicksLimit:8}}}};
+ document.getElementById('dn').textContent=g.dropoff_n||'—';
+ charts.push(new Chart('c1',{type:'line',data:{labels:g.dropoff.map((_,i)=>(i+1)*5+'%'),datasets:[{data:g.dropoff,borderColor:acc,backgroundColor:acc,pointRadius:2,tension:0}]},options:{...opt,scales:{...opt.scales,y:{min:0,max:100,grid:{color:'#eef0f3'}}}}}));
+ const bins=Array(10).fill(0);g.heat.forEach(h=>bins[Math.min(9,h[1]/10)]+=h[2]);
+ charts.push(new Chart('c2',{type:'bar',data:{labels:bins.map((_,i)=>i*10+'–'+(i*10+10)+'%'),datasets:[{data:bins,backgroundColor:acc}]},options:opt}));
+ charts.push(new Chart('c3',{type:'bar',data:{labels:g.nb_daily.map(d=>d[0].slice(5)),datasets:[{label:'Mở sổ',data:g.nb_daily.map(d=>d[1]),backgroundColor:mut},{label:'Viết',data:g.nb_daily.map(d=>d[2]),backgroundColor:acc}]},options:{...opt,plugins:{legend:{display:true,position:'bottom',labels:{boxWidth:10}}}}}));
+}
+function panel(id){
+ const g=D.groups[grp],c=cards(g).find(x=>x.id===id),p=document.getElementById('panel');
+ const forkHtml=c.forks.length?c.forks.map(fid=>{const f=F.find(x=>x.id===fid);return `<div style="margin-top:8px"><b>${f.id} · ${f.ten}</b>
+  <div class="opt sel">Chọn: ${f.chon.ten}<br><b>${f.chon.so}</b></div>${f.bo.map(o=>`<div class="opt">Bỏ: ${o.ten}<br><b>${o.so}</b></div>`).join('')}</div>`}).join(''):'<span class="sub">Không có ngã rẽ riêng; số đổi theo luật chữ ở trên.</span>';
+ p.innerHTML=`<button class="x" data-close>Đóng</button><div class="sub">Thẻ giải trình</div><h3>${c.name}</h3><div style="font-weight:700;font-size:20px">${rate(c.num)}</div>
+ <dl><dt>Định nghĩa</dt><dd>${c.def}</dd>
+ <dt>Tử số</dt><dd>${c.tu}</dd><dt>Mẫu số</dt><dd>${c.mau}</dd>
+ <dt>File và cột nguồn</dt><dd>${c.src}</dd>
+ <dt>Luật</dt><dd><ul>${c.luat.map(l=>`<li>${l}</li>`).join('')}</ul></dd>
+ <dt>Script</dt><dd><code>work/analysis/${c.script}</code></dd>
+ <dt>Nếu tính cách khác</dt><dd>${forkHtml}</dd></dl>`;
+ p.classList.add('open');
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.g){grp=t.dataset.g;render()}
+ else if(t.dataset.f){sel[t.dataset.f]=+t.dataset.i;render()}
+ else if(t.dataset.open)panel(t.dataset.open);
+ else if('close' in t.dataset)document.getElementById('panel').classList.remove('open');
+});
+render();
+const m=location.hash.match(/open=(\w+)/);if(m)panel(m[1]);
+</script></body></html>

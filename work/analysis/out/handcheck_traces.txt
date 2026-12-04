@@ -1,0 +1,62 @@
+
+### 1. HVA1DD95 × d04-r3-v01 · dài 233.3s · luật: phát 7% → chưa · ended=0
+       thoi_diem_vn                su_kien mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-08 22:31:56           video_opened        0.0                                                   
+2026-11-08 22:32:23 video_segments_flushed                     0-16.9   unmount                         
+
+### 2. HV19791F × d05-r2-v01 · dài 288.9s · luật: phát 0% → chưa · ended=0
+       thoi_diem_vn                su_kien mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-14 16:07:27           video_opened        0.0                                                   
+2026-11-22 17:59:48           video_opened        0.0                                                   
+2026-11-22 18:03:57 video_segments_flushed                               hidden                         
+2026-11-27 12:03:10           video_opened        0.0                                                   
+2026-11-27 12:03:49 video_segments_flushed                               hidden                         
+2026-11-27 12:05:08           video_opened        0.0                                                   
+2026-11-27 12:05:14           video_opened        0.0                                                   
+2026-11-27 12:05:35           video_opened        0.0                                                   
+
+### 3. HV2498FA × d05-r2-v02 · dài 219.8s · luật: phát 0% → chưa · ended=0
+       thoi_diem_vn                su_kien mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-12 09:24:09           video_opened        0.0                                                   
+2026-11-12 09:24:19 video_segments_flushed                               hidden                         
+2026-11-12 09:24:33 video_segments_flushed                               hidden                         
+
+### 4. HV36507A × d05-r2-v05 · dài 221.9s · luật: phát 0% → chưa · ended=0
+       thoi_diem_vn      su_kien  mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-13 17:22:39 video_opened         0.0                                                   
+
+### 5. HVC78992 × d05-r2-v03 · dài 225.0s · luật: phát 100% → XEM HẾT · ended=1
+       thoi_diem_vn                su_kien mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-12 17:48:14           video_opened        0.0                                                   
+2026-11-12 17:51:16           video_opened        0.0                                                   
+2026-11-12 17:54:48 video_segments_flushed                    0-184.7     pause                         
+2026-11-12 17:55:36 video_segments_flushed                184.7-216.8     pause                         
+2026-11-12 17:56:06 video_segments_flushed                  216.8-225     ended                         
+2026-11-12 17:56:06            video_ended                                                              
+
+### 6. HV7C681A × d05-r2-v06 · dài 189.8s · luật: phát 30% → chưa · ended=0
+       thoi_diem_vn                su_kien mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-15 21:39:39           video_opened        0.0                                                   
+2026-11-15 21:39:55 video_segments_flushed                     0-57.2   unmount                         
+
+### 7. HV51E30D × d04-r3-v03 · dài 162.9s · luật: phát 0% → chưa · ended=0
+       thoi_diem_vn      su_kien  mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-09 21:57:37 video_opened         0.0                                                   
+
+### 8. HVC26545 × d01-r1-v05 · dài 276.8s · luật: phát 0% → chưa · ended=0
+       thoi_diem_vn                su_kien mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-20 14:06:42           video_opened        0.0                                                   
+2026-11-20 14:07:14 video_segments_flushed                               hidden                         
+
+### 9. HV566E01 × d07-r2-v06 · dài 228.7s · luật: phát 100% → XEM HẾT · ended=1
+       thoi_diem_vn                su_kien mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-14 12:08:21           video_opened        0.0                                                   
+2026-11-14 12:10:26 video_segments_flushed                    0-112.2     pause                         
+2026-11-14 12:12:18 video_segments_flushed                112.2-228.7     ended                         
+2026-11-14 12:12:18            video_ended                                                              
+
+### 10. HVF4A4C6 × d08-r1-v03 · dài 220.3s · luật: phát 100% → XEM HẾT · ended=1
+       thoi_diem_vn                su_kien mo_tu_giay cac_doan_da_xem ly_do_ghi tua_tu_giay tua_den_giay
+2026-11-16 16:05:02           video_opened        0.0                                                   
+2026-11-16 16:07:58 video_segments_flushed                    0-220.3     ended                         
+2026-11-16 16:07:58            video_ended                                                              
