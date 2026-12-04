@@ -4,25 +4,49 @@
 
 | Bước bạn làm | File và sự kiện | Cột quan trọng | Dấu vết này nói được gì, không nói được gì |
 |---|---|---|---|
-| | | | |
+| Đăng nhập, vào **Lớp học AI**, chọn module | `02_app_sessions`: `logged_in`, `session_started`, `view_opened` với `man_hinh = classroom` | `thoi_diem_vn`, `thiet_bi`, `man_hinh` | Nói được: vào app lúc nào, bằng máy gì, mở màn nào. Không nói được: chọn module nào (không có cột module). Chỉ có 75 `logged_out` trên 1.850 `logged_in`, nên không đo được phiên kết thúc lúc nào. |
+| Xem video ít nhất 3 phút | `04_video_events`: `video_opened`, rồi `video_segments_flushed` mỗi khi dừng, chuyển tab, rời trang, hết video | `mo_tu_giay`, `cac_doan_da_xem`, `ly_do_ghi`, `so_lan_chuyen_tab` | Nói được: những đoạn nào đã **phát**. Không nói được: người học có **nhìn** không. Nói sai được: mở lại từ giữa (`mo_tu_giay > 0`) thì phần đầu đã xem trước đó không có trong lần này; xem lại một đoạn thì đoạn đó bị ghi nhiều lần. |
+| Tua tới cuối video | `04`: `video_seeked`, rồi `video_ended` | `tua_tu_giay`, `tua_den_giay`, `tua_qua_cau_hoi` | **Nói sai được:** `video_ended` chỉ báo "chạy tới giây cuối". HVB1439D tua 4 lần trong 10 giây tới giây 171/182 của d08-r1-v02 và vẫn có `video_ended`, dù chỉ phát 6% video. |
+| Trả lời câu hỏi bật lên giữa video | **Không có dòng nào ghi câu trả lời.** Chỉ thấy gián tiếp: `tua_qua_cau_hoi = 1` khi tua vượt câu hỏi; nút "Vì sao mình chọn sai câu này?" thành một tin trong `05_tutor_chat` (105 tin) | `tua_qua_cau_hoi`, `dang_lam_bai` | Nói được: ai **chọn sai rồi bấm hỏi**. Không nói được: ai trả lời đúng, ai bỏ qua. Data không có dấu vết nào khác gần "hiểu bài" hơn. |
+| Hỏi trợ giảng Snoop | `05_tutor_chat`: một dòng, `kenh = video_question`, `kieu = question` | `cau_hoc_vien_viet`, `cau_ai_tra_loi`, `vi_tri_trong_video_giay`, `do_tre_ms` | Nói được: hỏi gì, ở giây nào, AI trả lời gì, mất bao lâu. Không nói được: người học có đọc câu trả lời, có hiểu ra không. Cột `video` ghi tên bản lời giảng, không trùng mã video ở file 03, 04. |
+| Bạn học AI lên tiếng, mình trả lời | `06_ai_classmate_messages` (lời AI hiện ra); câu trả lời của mình nằm ở `05` với `kenh = video_discussion_reply`, `kieu = reply` | `agent`, `loi_ai_ma`, `dang_tra_loi_loi_ai_ma` | Nói được: lời nào hiện ra, ai trả lời. Nói sai được: một lời hiện lại mỗi lần xem lại đoạn đó, nên 16.577 dòng ở file 06 là số lần **hiện ra**, không phải số lần người học **đọc**. |
+| Bôi đen câu gợi ý trên slide rồi bấm hỏi | `05`: một tin bắt đầu bằng "giải thích giúp mình đoạn này trong bài giảng: …" | `cau_hoc_vien_viet` | **Nói sai được:** trông như người học tự viết. Không tách ra thì số "người học hỏi AI" bị thổi lên (434 tin loại này trong toàn bộ data). Dùng thử ngày 03/12 (ảnh `tuan-4.png`): app hiện tự thêm `@Snoop` vào trước câu nút. Data tới 30/11 không có tin nào như vậy, nên luật "câu bắt đầu bằng …" sẽ sót nếu áp lên data mới. |
+| Mở Sổ hiểu bài, viết một ý, nhờ Snoop nhận xét | `08_notebook_events`: `so_hieu_bai_opened`, `so_hieu_bai_reviewed`, `so_hieu_bai_closed`; `07_notebook_entries`: một dòng cho mỗi ý | `so_y_da_viet`, `lan_nho_nhan_xet`, `so_giay`, `hoc_vien_viet`, `snoop_nhan_xet` | Nói được: viết ý nào, nhờ nhận xét mấy lần. Không nói được: các bản nháp trước. File 07 chỉ giữ **bản cuối**, nên không so được trước và sau khi sửa. Dùng thử (ảnh `tuan-5.png`): Snoop chấm bản viết **"Hiểu tốt"**, chia "Ý đúng" và "Gợi ý thêm", nhưng file 07 không có cột mức đánh giá. Đây là dấu vết gần "hiểu bài" nhất mà app có nhưng data chưa xuất. |
+| Bấm mốc giờ Snoop gợi ý ("Trong bài giảng ở Phần 1 · 03:12") | Không có sự kiện riêng. Nếu mốc giờ làm video nhảy tới đó thì chỉ thấy một `video_seeked` trong `04`, không phân biệt được với tua tay | `tua_tu_giay`, `tua_den_giay` | Không nói được người học có quay lại xem đúng đoạn AI chỉ hay không. Đây là dấu vết cần để biết câu trả lời của AI có dẫn người học về bài không (ảnh `tuan-1.png`). |
+| Hỏi Snoop một câu ngoài phạm vi đoạn đang dừng, rồi gọi `@Naveen` | `05`: tin hỏi Snoop kèm câu từ chối trong `cau_ai_tra_loi`; tin `kieu = mention`, `agent_duoc_goi` = Naveen | `cau_ai_tra_loi`, `kieu`, `agent_tra_loi` | Nói được: AI từ chối, và người học gọi bạn học AI khác. Không nói được: người học có bỏ cuộc sau lần từ chối không. Ảnh `tuan-2.png`: Snoop trả lời "chưa có căn cứ trong bài" cho câu hỏi về sản phẩm AI, trong một khoá học về sản phẩm AI. |
 
-**Câu hỏi Snoop và câu trả lời** (ảnh chụp): ![](./img/snoop-1.png)
+**Câu hỏi Snoop và câu trả lời** (ảnh chụp, Tuấn, 03/12/2026):
+
+| Ảnh | Đã làm |
+|---|---|
+| ![](./img/tuan-1.png) | Hỏi Snoop "khi nào nên dùng AI, khi nào nên dùng chatbot". Snoop trả lời và gợi ý 4 mốc giờ trong bài |
+| ![](./img/tuan-2.png) | Hỏi Snoop một câu về sản phẩm AI, bị từ chối "chưa có căn cứ trong bài". Gọi `@Naveen`, Naveen hỏi ngược lại |
+| ![](./img/tuan-3.png) | Trả lời câu hỏi ngược của Naveen. Snoop nhận xét, nói rõ phần nào bài chưa nhắc tới |
+| ![](./img/tuan-4.png) | Bôi đen "Khám phá mở rộng" trên slide và bấm hỏi. App tự điền câu "@Snoop giải thích giúp mình đoạn này…" |
+| ![](./img/tuan-5.png) | Viết một ý trong Sổ hiểu bài. Snoop chấm "Hiểu tốt", kèm ý đúng và gợi ý thêm |
 
 Câu trả lời đó có giúp bạn hiểu không, vì sao:
 
+- **Tuấn:** Có, câu trả lời giúp tôi hiểu. Với người mới học thì dễ hiểu. Nhưng với người đã học qua, học rộng hơn, thì kiến thức trong câu trả lời có phần chưa thoả đáng.
+
 ## Core Action Card (Bước 2)
 
-**Core job của người học:**
+**Core job của người học:** trước buổi lớp, nắm được ý chính của bài hôm đó, đủ để vào lớp theo kịp và biết mình còn vướng chỗ nào.
 
 | | Core action (ai · làm gì · với cái gì · thế nào là xong) | Core value event | Vì sao không phải chỉ là thao tác |
 |---|---|---|---|
-| Cả Preclass | | | |
-| Xem video | | | |
-| Trợ giảng AI | | | |
-| Sổ hiểu bài | | | |
+| Cả Preclass | Người học · học bài của một ngày học rồi tự kiểm mình hiểu · với video và Snoop/sổ của ngày đó · xong khi xem hết video của bài **và** tự diễn đạt ít nhất một lần (tự hỏi chỗ vướng hoặc viết lại ý chính) | Trong cùng một tuần, người học vừa xem hết ≥1 video vừa có ≥1 lần tự diễn đạt (tin tự viết không bị từ chối, hoặc ý trong sổ được Snoop nhận xét) | "Mở app" hay "mở video" không cho biết người học có đi tới hiểu. Cần cả phần **xem** lẫn phần **tự làm ra** điều gì đó. |
+| Xem video | Người học · xem một video bài giảng · xong khi đã **phát** ≥90% thời lượng, đoạn trùng chỉ tính một lần | Xem hết video của ngày học trước khi sang bài sau | Mở video rồi đóng, hay tua tới cuối, vẫn sinh ra `video_opened` và cả `video_ended`. Phải đo phần đã phát. |
+| Trợ giảng AI | Người học · tự viết câu hỏi về chỗ mình vướng trong bài · gửi Snoop hoặc bạn học AI · xong khi nhận câu trả lời đúng ý và không phải hỏi lại cùng câu | Câu hỏi tự viết được trả lời đúng ý (không bị từ chối "ngoài bài"), người học đi tiếp bài | "AI đã trả lời" là output. Tin bấm nút và tin "hi" cũng làm tăng số tin mà người học không tiến gần tới hiểu. Hỏi nhiều có khi vì AI trả lời chưa trúng. |
+| Sổ hiểu bài | Người học · viết lại một ý chính bằng lời mình · trong sổ của module · xong khi Snoop nhận xét và người học viết lại phần còn thiếu | Một ý được viết, nhận xét, rồi viết lại (nhờ nhận xét ≥2 lần) | Mở tab sổ (`so_hieu_bai_opened`) không phải dùng sổ: 115 người mở nhưng chỉ 27 người viết ít nhất một ý. |
 
 ## Kết luận nhịp (Bước 3)
 
-> Với người học Preclass, core action … thường xảy ra …, vì …. Vì vậy nhịp đo hợp là …, không phải ….
+> Với người học Preclass, core action (xem hết bài của một ngày học và tự diễn đạt) thường xảy ra **theo đợt quanh các buổi học, khoảng 1–2 ngày mỗi tuần, nhiều người dồn nhiều bài vào một lần ngồi**, vì khoá học đi theo lịch từng ngày học và người học vào để chuẩn bị hoặc bù bài. Vì vậy nhịp đo hợp là **tuần**, không phải **ngày** (DAU).
 
-**Quan sát từ `02_app_sessions.csv`:**
+**Quan sát từ `02_app_sessions.csv` và `04_video_events.csv`** (code: `work/analysis/rhythm.py`, lớp AI20K Level 3-4):
+- Nội dung mỗi ngày học có một ngày được xem đông nhất, tiến dần theo lịch: ngày học 1 và 2 đông nhất 09/11, ngày học 3 vào 11/11, ngày học 8 vào 16/11, ngày học 15 vào 27/11. Lịch lớp không có trong data, nhưng hành vi cho thấy nó.
+- Chỉ **28%** lượt mở video rơi đúng ngày đông nhất của ngày học đó, 49% trong ±1 ngày, còn **43% muộn từ 3 ngày trở lên**. Nhiều người xem bù chứ không xem trước buổi lớp.
+- Từ 09/11, mỗi người có mặt **trung vị 1 ngày/tuần** (p75 là 2 ngày). Đo theo ngày thì gần như ai cũng "rời bỏ", dù họ vẫn học đều theo tuần.
+- Phiên mở app dồn vào thứ Hai (435 phiên) và thứ Ba (374), thưa vào cuối tuần (161 và 110). 30% phiên mở trong 7–10 giờ sáng, 18% sau 20 giờ.
+- Điều chưa khớp với dự đoán: nhóm định nghĩa core action là "học **trước** buổi lớp", nhưng data cho thấy gần một nửa lượt xem là xem bù. Sản phẩm đang được dùng để ôn và bù bài nhiều không kém dùng để chuẩn bị.

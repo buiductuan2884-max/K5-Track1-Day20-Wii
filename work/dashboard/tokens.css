@@ -1,0 +1,7 @@
+/* Bảng màu và chữ dùng chung cho 3 bản prototype, để so sánh chỉ khác ở tính năng */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#18212b; --muted:#5b6876; --line:#dde2e8;
+  --accent:#1d5fd1; --accent-soft:#e8f0fd; --good:#1f7a4d; --warn:#b4540a; --bad:#b3261e;
+  --radius:10px; --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);}
