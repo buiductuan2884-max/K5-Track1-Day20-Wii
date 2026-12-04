@@ -74,7 +74,21 @@ Mẫu ngẫu nhiên 300 tin, model Claude Sonnet 5.5, prompt v1 (cách lấy m�
 - **Giả thuyết 3 ở Chặng 2: đúng.** Phần lớn tin gửi AI là bị động hoặc không về bài.
 - Bỏ tin bấm nút, tin trả lời bạn học AI ở mức 3–4 là 42,5% (17/40), tin tự hỏi chỉ 21,5% (34/158). Xem insight 1 ở `4-segments.md`.
 
-**Model gắn `bam_nut` nhiều hơn luật nút:** luật tiền tố (câu bắt đầu bằng "giải thích giúp mình đoạn này…" hoặc "Vì sao mình chọn sai câu này?") bắt được 73/300 tin. Model gắn `bam_nut` cho 94 tin: cả 73 tin có tiền tố, cộng thêm 21 tin không có tiền tố nhưng model cho là "chép nguyên câu gợi ý trên slide" (luật 10). Data không có nội dung slide, nên model đoán theo câu chữ trau chuốt và việc nhiều người gửi y hệt nhau. 21 tin này cần người kiểm. Tính theo luật tiền tố thì `bam_nut` là 24,3% thay vì 31,3%.
+**Model gắn `bam_nut` nhiều hơn luật nút:** luật tiền tố (câu bắt đầu bằng "giải thích giúp mình đoạn này…" hoặc "Vì sao mình chọn sai câu này?") bắt được 73/300 tin. Model gắn `bam_nut` cho 94 tin: cả 73 tin có tiền tố, cộng thêm 21 tin không có tiền tố nhưng model cho là "chép nguyên câu gợi ý trên slide" (luật 10). Tính theo luật tiền tố thì `bam_nut` là 24,3% thay vì 31,3%. Huy đã kiểm toàn bộ 34 mã tin duy nhất (36 lượt ở mẫu 300, phiếu 30 và pro user) bằng đối chiếu chéo trong `05_tutor_chat.csv` và mở slide trên app để xác minh:
+
+| Nhóm kiểm chứng | Số tin | Mã tin | Kết quả (chép slide / nút?) | Bằng chứng |
+|---|---|---|---|---|
+| Chép câu gợi ý slide (đối chiếu trong data) | 21 (22 lượt) | Mẫu 300: `T00629`, `T01009`, `T01063`, `T01130`, `T01405`, `T01425`, `T01443`, `T01590`, `T01708`, `T01754`, `T02160`, `T02162`, `T02207` · Phiếu 30: `T01544`, `T01075`, `T01068` · Pro user thêm: `T00670`, `T00671`, `T00674`, `T00675`, `T00683` | **Có** | Nguyên văn khớp trong dấu ngoặc kép của nút `"giải thích giúp mình đoạn này..."` ở học viên khác và/hoặc 2–9 người gửi y hệt tại cùng mốc giây video (`T01009` dán gộp 3 câu gợi ý cùng mốc `215.8s`). |
+| Chép câu gợi ý slide (Huy mở app kiểm) | 2 | Mẫu 300: `T01732` · Phiếu 30: `T02188` | **Có** | Huy đối chiếu trực tiếp trên slide trong app: Ngày 11 `03:58` (`T01732`) và Ngày 14 `04:19` (`T02188`, cùng mốc `259.1s` với câu nút `T02079`). |
+| Tiền tố nút thứ 3 của app (`Mình chưa rõ ý "...":`) | 4 | Mẫu 300: `T01650`, `T02148`, `T02211` · Pro user: `T01877` | **Có** (nút mới) | Phát hiện tiền tố nút thứ 3 xuất hiện từ 17/11 trong `05_tutor_chat.csv` (6 tin toàn bộ), không gõ thêm chữ sau dấu `:`, bị luật 2 tiền tố cũ bỏ sót. |
+| Nút thứ 3 nhưng tự viết thêm phía sau | 1 | Mẫu 300: `T02147` | **Lai** | Bấm nút `"Mình chưa rõ ý ...:"` nhưng tự gõ thêm câu hỏi phía sau dấu `:` (theo luật 1 là `bam_nut`, theo nội dung tự viết thêm là `tu_hoi`). |
+| Chép nguyên văn lời bạn học AI | 1 | Mẫu 300: `T00041` | **Có** (luật 10) | Trùng 100% từng ký tự với `loi_ai_dang_duoc_tra_loi` ở tin `T00004`. |
+| Tin tự viết (Huy mở app kiểm, model đoán sai) | 5 (6 lượt) | Mẫu 300: `T00830`, `T00149` · Pro user thêm: `T01415`, `T01416`, `T02129` (`T00830` nằm ở cả 2 nhóm) | **Không** | Không có trên slide/lời AI khi mở app kiểm: `T00830` hỏi tiếp `T00831` ngay sau đó; `T01416` cùng mốc có câu gợi ý khác; `T00149` chỉ giống văn phong lời AI ở `T00076` nhưng khác nội dung; `T01415`, `T02129` không trùng ai. |
+
+Ba phát hiện rút ra sau kiểm chứng (Huy, 04/12):
+1. **Trên mẫu 300 (21 tin nghi):** **18/21** đúng là `bam_nut` (14 chép slide, 3 nút thứ 3, 1 chép lời AI), **1** ca lai (`T02147`), chỉ **2** tin model đoán sai (`T00830`, `T00149`). Luật 2 tiền tố cũ (24,3%) bỏ sót thật cả tin dán câu gợi ý slide lẫn nút thứ 3 từ 17/11.
+2. **Trên phiếu 30 (4 tin: `T01544`, `T01075`, `T01068`, `T02188`):** **4/4** đều đúng là câu gợi ý slide. Lúc họp chốt tay nhóm chưa mở app kiểm slide nên chốt nhầm `T01544` và `T02188` là `tu_hoi` (bảng độ khớp v1/v2 ở trên giữ nguyên theo quy trình ban đầu, không sửa hồi tố; phát hiện hậu kiểm này cho thấy khi thiếu ngữ cảnh slide, **cả người chốt lẫn luật sửa v2** đều có thể gắn nhầm).
+3. **Trên 4 pro user (11 tin):** 7/11 đúng `bam_nut` (6 chép slide, 1 nút thứ 3 `T01877`), **4 tin model đoán sai** (`T00830`, `T01415`, `T01416` của `HVFE6ABE`; `T02129` của `HV2F457E`).
 
 **Bộ nhãn B:**
 

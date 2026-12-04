@@ -15,7 +15,7 @@
 | Bấm mốc giờ Snoop gợi ý ("Trong bài giảng ở Phần 1 · 03:12") | Không có sự kiện riêng. Nếu mốc giờ làm video nhảy tới đó thì chỉ thấy một `video_seeked` trong `04`, không phân biệt được với tua tay | `tua_tu_giay`, `tua_den_giay` | Không nói được người học có quay lại xem đúng đoạn AI chỉ hay không. Đây là dấu vết cần để biết câu trả lời của AI có dẫn người học về bài không (ảnh `tuan-1.png`). |
 | Hỏi Snoop một câu ngoài phạm vi đoạn đang dừng, rồi gọi `@Naveen` | `05`: tin hỏi Snoop kèm câu từ chối trong `cau_ai_tra_loi`; tin `kieu = mention`, `agent_duoc_goi` = Naveen | `cau_ai_tra_loi`, `kieu`, `agent_tra_loi` | Nói được: AI từ chối, và người học gọi bạn học AI khác. Không nói được: người học có bỏ cuộc sau lần từ chối không. Ảnh `tuan-2.png`: Snoop trả lời "chưa có căn cứ trong bài" cho câu hỏi về sản phẩm AI, trong một khoá học về sản phẩm AI. |
 
-**Câu hỏi Snoop và câu trả lời** (ảnh chụp, Tuấn, 03/12/2026):
+**Câu hỏi Snoop và câu trả lời** (ảnh chụp · Tuấn 03/12/2026, Huy 04/12/2026):
 
 | Ảnh | Đã làm |
 |---|---|
@@ -24,10 +24,12 @@
 | ![](./img/tuan-3.png) | Trả lời câu hỏi ngược của Naveen. Snoop nhận xét, nói rõ phần nào bài chưa nhắc tới |
 | ![](./img/tuan-4.png) | Bôi đen "Khám phá mở rộng" trên slide và bấm hỏi. Tin gửi đi là "@Snoop giải thích giúp mình đoạn này…" |
 | ![](./img/tuan-5.png) | Viết một ý trong Sổ hiểu bài. Snoop chấm "Hiểu tốt", kèm ý đúng và gợi ý thêm |
+| ![](./img/snoop-huy.png) | **Huy (04/12):** Hỏi Snoop "context engineering là gì" (gửi trực tiếp, không thấy tự thêm `@Snoop` ở đầu). Snoop giải thích sát bài giảng kèm ví dụ và trích mốc `Phần 4 · 00:18` |
 
 Câu trả lời đó có giúp bạn hiểu không, vì sao:
 
 - **Tuấn:** Có, câu trả lời giúp tôi hiểu. Với người mới học thì dễ hiểu. Nhưng với người đã học qua, học rộng hơn, thì kiến thức trong câu trả lời có phần chưa thoả đáng.
+- **Huy:** Có, câu trả lời giúp tôi hiểu, vì Snoop giải thích sát bài giảng và còn trích lại đoạn video có liên quan (Phần 4 · 00:18).
 
 ## Core Action Card (Bước 2)
 
